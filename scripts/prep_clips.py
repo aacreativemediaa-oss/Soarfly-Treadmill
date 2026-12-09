@@ -3,7 +3,7 @@ FOOT = sys.argv[1]; OUT = sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
 # name, source, start, dur, reverse
 CLIPS = [
- ("c1_hook",   "video_20260908_185312", 1.0, 3.5, False),
+ ("c1_hook",   "video_20260908_185312", 1.0, 4.0, False),
  ("c2_kalori", "video_20260908_185419", 1.0, 10.0, False),
  ("c3_otot",   "video_20260908_185941", 9.5, 8.0, False),
  ("c4_tips",   "video_20260908_190451", 0.0, 5.0, False),

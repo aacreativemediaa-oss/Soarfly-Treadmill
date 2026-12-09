@@ -100,14 +100,15 @@
         box-shadow: 0 0 0 6px #000, inset 0 0 0 6px #000; }
 
       /* s8 harga */
-      #s8-tagwrap { position: absolute; left: 130px; top: 360px; width: 820px; height: 330px; }
-      .tag-bg { position: absolute; inset: 0; width: 820px; height: 330px; }
-      #s8-tagtxt { position: absolute; left: 110px; right: 20px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center;
-        align-items: center; color: #000; line-height: 1.0; }
-      #s8-tagtxt .a { font-size: 78px; }
+      #s8-tagwrap { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 380px; }
+      .tag-bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+      .tag-hole { position: absolute; left: 44px; top: 50%; width: 30px; height: 30px; margin-top: -15px; border-radius: 50%; background: #000; }
+      #s8-tagtxt { position: relative; padding: 22px 46px 26px 118px; display: flex; flex-direction: column; align-items: center;
+        color: #000; line-height: 1.0; white-space: nowrap; }
+      #s8-tagtxt .a { font-size: 70px; }
       #s8-tagtxt .b { font-size: 100px; }
       .star { position: absolute; width: 64px; height: 64px; }
-      #s8-stampwrap { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 760px; }
+      #s8-stampwrap { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 690px; }
       #s8-stamp { font-size: 92px; line-height: 1; padding: 18px 40px 22px; color: #fff; background: var(--red); border: 8px solid #fff;
         border-radius: 18px; box-shadow: 0 0 0 7px #000, 0 14px 0 7px rgba(0,0,0,.45); }
 
@@ -120,39 +121,39 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="46.0" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="46.5" data-width="1080" data-height="1920">
       <div class="vwrap" id="vw-s1">
-        <video id="v-s1" class="clip vid" src="assets/clips/c1_hook.mp4" data-start="0.0" data-duration="3.5" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+        <video id="v-s1" class="clip vid" src="assets/clips/c1_hook.mp4" data-start="0.0" data-duration="4.0" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
       </div>
       <div class="vwrap" id="vw-s2">
-        <video id="v-s2" class="clip vid" src="assets/clips/c2_kalori.mp4" data-start="3.5" data-duration="10.0" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+        <video id="v-s2" class="clip vid" src="assets/clips/c2_kalori.mp4" data-start="4.0" data-duration="10.0" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
       </div>
       <div class="vwrap" id="vw-s3">
-        <video id="v-s3" class="clip vid" src="assets/clips/c3_otot.mp4" data-start="13.5" data-duration="8.0" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+        <video id="v-s3" class="clip vid" src="assets/clips/c3_otot.mp4" data-start="14.0" data-duration="8.0" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
       </div>
       <div class="vwrap" id="vw-s4">
-        <video id="v-s4" class="clip vid" src="assets/clips/c4_tips.mp4" data-start="21.5" data-duration="5.0" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+        <video id="v-s4" class="clip vid" src="assets/clips/c4_tips.mp4" data-start="22.0" data-duration="5.0" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
       </div>
       <div class="vwrap" id="vw-s5">
-        <video id="v-s5" class="clip vid" src="assets/clips/c5_lipat.mp4" data-start="26.5" data-duration="4.0" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+        <video id="v-s5" class="clip vid" src="assets/clips/c5_lipat.mp4" data-start="27.0" data-duration="4.0" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
       </div>
       <div class="vwrap" id="vw-s6">
-        <video id="v-s6" class="clip vid" src="assets/clips/c6_angkat.mp4" data-start="30.5" data-duration="4.0" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+        <video id="v-s6" class="clip vid" src="assets/clips/c6_angkat.mp4" data-start="31.0" data-duration="4.0" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
       </div>
       <div class="vwrap" id="vw-s7">
-        <video id="v-s7" class="clip vid" src="assets/clips/c7_remote.mp4" data-start="34.5" data-duration="4.0" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+        <video id="v-s7" class="clip vid" src="assets/clips/c7_remote.mp4" data-start="35.0" data-duration="4.0" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
       </div>
       <div class="vwrap" id="vw-s8">
-        <video id="v-s8" class="clip vid" src="assets/clips/c8_harga.mp4" data-start="38.5" data-duration="3.5" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+        <video id="v-s8" class="clip vid" src="assets/clips/c8_harga.mp4" data-start="39.0" data-duration="3.5" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
       </div>
       <div class="vwrap" id="vw-s9">
-        <video id="v-s9" class="clip vid" src="assets/clips/c9_cta.mp4" data-start="42.0" data-duration="4.0" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+        <video id="v-s9" class="clip vid" src="assets/clips/c9_cta.mp4" data-start="42.5" data-duration="4.0" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
       </div>
 
-      <div id="vignette" class="clip" data-start="0" data-duration="46.0" data-track-index="1"></div>
+      <div id="vignette" class="clip" data-start="0" data-duration="46.5" data-track-index="1"></div>
 
       <!-- S1 HOOK -->
-      <div id="s1" class="clip scene" data-start="0.0" data-duration="3.5" data-track-index="2">
+      <div id="s1" class="clip scene" data-start="0.0" data-duration="4.0" data-track-index="2">
         <div id="s1-hl" class="center hl stroke"><div id="s1-l1" class="c-cyan">15 MINIT</div><div id="s1-l2">BRISKWALK</div></div>
         <div id="s1-sub" class="blk"><div class="blk-bg"></div><div class="blk-txt">RAYA 2027 BOLEH PAKAI SAIZ S</div></div>
         <div id="s1-shirtwrap"><svg id="s1-shirt" viewBox="0 0 300 300" width="300" height="300">
@@ -175,7 +176,7 @@
       </div>
 
       <!-- S2 EDUCATION 1: KALORI -->
-      <div id="s2" class="clip scene" data-start="3.5" data-duration="10" data-track-index="2">
+      <div id="s2" class="clip scene" data-start="4.0" data-duration="10.0" data-track-index="2">
         <div id="s2-ttl" class="ttl">
           <div class="badge" id="s2-badge">1</div>
           <div class="blk" id="s2-blk"><div class="blk-bg"></div><div class="blk-txt">KALORI TERBAKAR<br><span class="c-yellow">15 MINIT BRISKWALK</span></div></div>
@@ -223,7 +224,7 @@
       </div>
 
       <!-- S3 EDUCATION 2: OTOT -->
-      <div id="s3" class="clip scene" data-start="13.5" data-duration="8" data-track-index="2">
+      <div id="s3" class="clip scene" data-start="14.0" data-duration="8.0" data-track-index="2">
         <div id="s3-ttl" class="ttl">
           <div class="badge" id="s3-badge">2</div>
           <div class="blk" id="s3-blk"><div class="blk-bg"></div><div class="blk-txt">OTOT YANG<br><span class="c-yellow">DILATIH SEMASA BRISKWALK</span></div></div>
@@ -278,7 +279,7 @@
       </div>
 
       <!-- S4 TIPS -->
-      <div id="s4" class="clip scene" data-start="21.5" data-duration="5" data-track-index="2">
+      <div id="s4" class="clip scene" data-start="22.0" data-duration="5.0" data-track-index="2">
         <div id="s4-badge">TIPS</div>
         <div id="s4-txt" class="blk"><div class="blk-bg"></div><div class="blk-txt">MULA DENGAN SPEED<br><span class="c-cyan">PERLAHAN DAHULU</span></div></div>
         <div id="s4-gwrap"><svg id="s4-gauge" viewBox="0 0 440 260" width="440" height="260">
@@ -292,7 +293,7 @@
       </div>
 
       <!-- S5 USP: LIPAT -->
-      <div id="s5" class="clip scene" data-start="26.5" data-duration="4" data-track-index="2">
+      <div id="s5" class="clip scene" data-start="27.0" data-duration="4.0" data-track-index="2">
         <div id="s5-hl" class="center hl stroke"><span class="c-cyan">BOLEH LIPAT</span></div>
         <div id="s5-sub" class="blk"><div class="blk-bg"></div><div class="blk-txt">&amp; SIMPAN ✓</div></div>
         <div id="s5-foldwrap"><svg id="s5-fold" viewBox="0 0 260 170" width="260" height="170">
@@ -304,7 +305,7 @@
       </div>
 
       <!-- S6 USP: RINGAN -->
-      <div id="s6" class="clip scene" data-start="30.5" data-duration="4" data-track-index="2">
+      <div id="s6" class="clip scene" data-start="31.0" data-duration="4.0" data-track-index="2">
         <div id="s6-hl" class="center hl stroke"><span class="c-yellow">TAK BERAT!</span></div>
         <div id="s6-sub" class="blk"><div class="blk-bg orange"></div><div class="blk-txt">BOLEH ANGKAT SEORANG</div></div>
         <div id="s6-iconwrap"><svg id="s6-icon" viewBox="0 0 160 160" width="150" height="150">
@@ -317,7 +318,7 @@
       </div>
 
       <!-- S7 USP: REMOTE -->
-      <div id="s7" class="clip scene" data-start="34.5" data-duration="4" data-track-index="2">
+      <div id="s7" class="clip scene" data-start="35.0" data-duration="4.0" data-track-index="2">
         <div id="s7-hl" class="center hl stroke">ADA <span class="c-cyan">REMOTE</span><br>CONTROL!</div>
         <div id="s7-pills">
           <div class="pill pill-cyan" id="s7-pill0"><svg class="ico-check" viewBox="0 0 40 40"><path d="M7 21 L16 30 L33 10" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>START / STOP</span></div>
@@ -327,74 +328,74 @@
       </div>
 
       <!-- S8 HARGA -->
-      <div id="s8" class="clip scene" data-start="38.5" data-duration="3.5" data-track-index="2">
-        <div id="s8-tagwrap"><svg class="tag-bg" viewBox="0 0 820 330" preserveAspectRatio="none">
-  <path d="M70 6 L800 6 Q814 6 814 20 L814 310 Q814 324 800 324 L70 324 L6 165 Z" fill="#FFD400" stroke="#000" stroke-width="10" stroke-linejoin="round"/>
-  <circle cx="74" cy="165" r="18" fill="#000"/>
-</svg><div id="s8-tagtxt"><div class="a">HARGA TENGAH</div><div class="b">PROMO!</div></div></div>
-        <div id="s8-star0" class="star" style="left:96px;top:320px"><svg class="star" viewBox="-32 -32 64 64"><path d="M0 -30 Q4 -4 30 0 Q4 4 0 30 Q-4 4 -30 0 Q-4 -4 0 -30 Z" fill="#fff" stroke="#000" stroke-width="3"/></svg></div>
-        <div id="s8-star1" class="star" style="left:920px;top:330px"><svg class="star" viewBox="-32 -32 64 64"><path d="M0 -30 Q4 -4 30 0 Q4 4 0 30 Q-4 4 -30 0 Q-4 -4 0 -30 Z" fill="#fff" stroke="#000" stroke-width="3"/></svg></div>
-        <div id="s8-star2" class="star" style="left:900px;top:660px"><svg class="star" viewBox="-32 -32 64 64"><path d="M0 -30 Q4 -4 30 0 Q4 4 0 30 Q-4 4 -30 0 Q-4 -4 0 -30 Z" fill="#fff" stroke="#000" stroke-width="3"/></svg></div>
-        <div id="s8-star3" class="star" style="left:150px;top:680px"><svg class="star" viewBox="-32 -32 64 64"><path d="M0 -30 Q4 -4 30 0 Q4 4 0 30 Q-4 4 -30 0 Q-4 -4 0 -30 Z" fill="#fff" stroke="#000" stroke-width="3"/></svg></div>
+      <div id="s8" class="clip scene" data-start="39.0" data-duration="3.5" data-track-index="2">
+        <div id="s8-tagwrap"><svg class="tag-bg" viewBox="0 0 100 100" preserveAspectRatio="none">
+  <path d="M14 2 L98.5 2 L98.5 98 L14 98 L1.5 50 Z" fill="#FFD400" stroke="#000" stroke-width="9" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</svg><div class="tag-hole"></div><div id="s8-tagtxt"><div class="a">HARGA TENGAH</div><div class="b">PROMO!</div></div>
+          <div id="s8-star0" class="star" style="left:-14px;top:-40px"><svg class="star" viewBox="-32 -32 64 64"><path d="M0 -30 Q4 -4 30 0 Q4 4 0 30 Q-4 4 -30 0 Q-4 -4 0 -30 Z" fill="#fff" stroke="#000" stroke-width="3"/></svg></div>
+          <div id="s8-star1" class="star" style="right:-34px;top:-34px"><svg class="star" viewBox="-32 -32 64 64"><path d="M0 -30 Q4 -4 30 0 Q4 4 0 30 Q-4 4 -30 0 Q-4 -4 0 -30 Z" fill="#fff" stroke="#000" stroke-width="3"/></svg></div>
+          <div id="s8-star2" class="star" style="right:-30px;bottom:-34px"><svg class="star" viewBox="-32 -32 64 64"><path d="M0 -30 Q4 -4 30 0 Q4 4 0 30 Q-4 4 -30 0 Q-4 -4 0 -30 Z" fill="#fff" stroke="#000" stroke-width="3"/></svg></div>
+          <div id="s8-star3" class="star" style="left:70px;bottom:-44px"><svg class="star" viewBox="-32 -32 64 64"><path d="M0 -30 Q4 -4 30 0 Q4 4 0 30 Q-4 4 -30 0 Q-4 -4 0 -30 Z" fill="#fff" stroke="#000" stroke-width="3"/></svg></div>
+        </div>
         <div id="s8-stampwrap"><div id="s8-stamp">RUGI TAK GRAB!</div></div>
       </div>
 
       <!-- S9 CTA -->
-      <div id="s9" class="clip scene" data-start="42.0" data-duration="4" data-track-index="2">
+      <div id="s9" class="clip scene" data-start="42.5" data-duration="4.0" data-track-index="2">
         <div id="s9-pill"><svg class="bag" viewBox="0 0 60 64"><path d="M8 20 L52 20 L56 60 L4 60 Z" fill="#000"/><path d="M19 24 L19 14 Q19 4 30 4 Q41 4 41 14 L41 24" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round"/><circle cx="19" cy="28" r="3.5" fill="#FFD400"/><circle cx="41" cy="28" r="3.5" fill="#FFD400"/></svg><span>CHECKOUT DI BEG KUNING</span></div>
         <div id="s9-arrowwrap"><svg id="s9-arrow" viewBox="0 0 120 170" width="120" height="170"><path d="M42 6 L78 6 L78 96 L112 96 L60 164 L8 96 L42 96 Z" fill="#FFD400" stroke="#000" stroke-width="8" stroke-linejoin="round"/></svg></div>
       </div>
 
-      <div id="flash" class="clip" data-start="0" data-duration="46.0" data-track-index="3"><div id="flash-in"></div></div>
-      <div id="prog" class="clip" data-start="0" data-duration="46.0" data-track-index="4"><div id="prog-fill"></div></div>
+      <div id="flash" class="clip" data-start="0" data-duration="46.5" data-track-index="3"><div id="flash-in"></div></div>
+      <div id="prog" class="clip" data-start="0" data-duration="46.5" data-track-index="4"><div id="prog-fill"></div></div>
       <audio id="sfx-00" class="clip" src="assets/sfx/impact.wav" data-start="0.02" data-duration="0.9" data-track-index="9" data-volume="0.85"></audio>
       <audio id="sfx-01" class="clip" src="assets/sfx/whoosh_a.wav" data-start="0.45" data-duration="0.45" data-track-index="10" data-volume="0.7"></audio>
       <audio id="sfx-02" class="clip" src="assets/sfx/pop_a.wav" data-start="0.95" data-duration="0.12" data-track-index="9" data-volume="0.7"></audio>
-      <audio id="sfx-03" class="clip" src="assets/sfx/pop_b.wav" data-start="1.75" data-duration="0.12" data-track-index="9" data-volume="0.7"></audio>
-      <audio id="sfx-04" class="clip" src="assets/sfx/pop_a.wav" data-start="2.45" data-duration="0.12" data-track-index="9" data-volume="0.7"></audio>
-      <audio id="sfx-05" class="clip" src="assets/sfx/ding.wav" data-start="2.5" data-duration="1.2" data-track-index="10" data-volume="0.45"></audio>
-      <audio id="sfx-06" class="clip" src="assets/sfx/whoosh_b.wav" data-start="3.38" data-duration="0.38" data-track-index="9" data-volume="0.6"></audio>
-      <audio id="sfx-14" class="clip" src="assets/sfx/swoosh.wav" data-start="3.8" data-duration="0.3" data-track-index="9" data-volume="0.6"></audio>
-      <audio id="sfx-15" class="clip" src="assets/sfx/tick.wav" data-start="4.42" data-duration="0.05" data-track-index="9" data-volume="0.7"></audio>
-      <audio id="sfx-16" class="clip" src="assets/sfx/tick.wav" data-start="5.14" data-duration="0.05" data-track-index="9" data-volume="0.7"></audio>
-      <audio id="sfx-17" class="clip" src="assets/sfx/tick.wav" data-start="5.86" data-duration="0.05" data-track-index="9" data-volume="0.7"></audio>
-      <audio id="sfx-18" class="clip" src="assets/sfx/tick.wav" data-start="6.58" data-duration="0.05" data-track-index="9" data-volume="0.7"></audio>
-      <audio id="sfx-19" class="clip" src="assets/sfx/tick.wav" data-start="7.3" data-duration="0.05" data-track-index="9" data-volume="0.7"></audio>
-      <audio id="sfx-20" class="clip" src="assets/sfx/tick.wav" data-start="8.02" data-duration="0.05" data-track-index="9" data-volume="0.7"></audio>
-      <audio id="sfx-21" class="clip" src="assets/sfx/tick.wav" data-start="8.74" data-duration="0.05" data-track-index="9" data-volume="0.7"></audio>
-      <audio id="sfx-07" class="clip" src="assets/sfx/whoosh_c.wav" data-start="13.38" data-duration="0.5" data-track-index="9" data-volume="0.6"></audio>
-      <audio id="sfx-22" class="clip" src="assets/sfx/swoosh.wav" data-start="13.8" data-duration="0.3" data-track-index="10" data-volume="0.6"></audio>
-      <audio id="sfx-23" class="clip" src="assets/sfx/pop_a.wav" data-start="14.52" data-duration="0.12" data-track-index="9" data-volume="0.6"></audio>
-      <audio id="sfx-24" class="clip" src="assets/sfx/pop_b.wav" data-start="15.22" data-duration="0.12" data-track-index="9" data-volume="0.6"></audio>
-      <audio id="sfx-25" class="clip" src="assets/sfx/pop_a.wav" data-start="15.92" data-duration="0.12" data-track-index="9" data-volume="0.6"></audio>
-      <audio id="sfx-26" class="clip" src="assets/sfx/pop_b.wav" data-start="16.62" data-duration="0.12" data-track-index="9" data-volume="0.6"></audio>
-      <audio id="sfx-27" class="clip" src="assets/sfx/pop_a.wav" data-start="17.32" data-duration="0.12" data-track-index="9" data-volume="0.6"></audio>
-      <audio id="sfx-08" class="clip" src="assets/sfx/whoosh_a.wav" data-start="21.38" data-duration="0.45" data-track-index="9" data-volume="0.6"></audio>
-      <audio id="sfx-28" class="clip" src="assets/sfx/pop_b.wav" data-start="21.8" data-duration="0.12" data-track-index="10" data-volume="0.7"></audio>
-      <audio id="sfx-29" class="clip" src="assets/sfx/swoosh.wav" data-start="22.15" data-duration="0.3" data-track-index="9" data-volume="0.55"></audio>
-      <audio id="sfx-09" class="clip" src="assets/sfx/whoosh_b.wav" data-start="26.38" data-duration="0.38" data-track-index="9" data-volume="0.6"></audio>
-      <audio id="sfx-30" class="clip" src="assets/sfx/pop_a.wav" data-start="26.85" data-duration="0.12" data-track-index="9" data-volume="0.65"></audio>
-      <audio id="sfx-31" class="clip" src="assets/sfx/pop_b.wav" data-start="27.3" data-duration="0.12" data-track-index="9" data-volume="0.65"></audio>
-      <audio id="sfx-10" class="clip" src="assets/sfx/whoosh_c.wav" data-start="30.38" data-duration="0.5" data-track-index="9" data-volume="0.6"></audio>
-      <audio id="sfx-32" class="clip" src="assets/sfx/impact.wav" data-start="30.8" data-duration="0.9" data-track-index="10" data-volume="0.55"></audio>
-      <audio id="sfx-33" class="clip" src="assets/sfx/pop_a.wav" data-start="31.3" data-duration="0.12" data-track-index="9" data-volume="0.65"></audio>
-      <audio id="sfx-11" class="clip" src="assets/sfx/whoosh_a.wav" data-start="34.38" data-duration="0.45" data-track-index="9" data-volume="0.6"></audio>
-      <audio id="sfx-34" class="clip" src="assets/sfx/pop_b.wav" data-start="34.85" data-duration="0.12" data-track-index="9" data-volume="0.65"></audio>
-      <audio id="sfx-35" class="clip" src="assets/sfx/pop_a.wav" data-start="35.7" data-duration="0.12" data-track-index="9" data-volume="0.6"></audio>
-      <audio id="sfx-36" class="clip" src="assets/sfx/pop_b.wav" data-start="36.1" data-duration="0.12" data-track-index="9" data-volume="0.6"></audio>
-      <audio id="sfx-12" class="clip" src="assets/sfx/whoosh_b.wav" data-start="38.38" data-duration="0.38" data-track-index="9" data-volume="0.6"></audio>
-      <audio id="sfx-37" class="clip" src="assets/sfx/chaching.wav" data-start="38.75" data-duration="1.1" data-track-index="10" data-volume="0.6"></audio>
-      <audio id="sfx-38" class="clip" src="assets/sfx/riser.wav" data-start="38.95" data-duration="1.2" data-track-index="9" data-volume="0.5"></audio>
-      <audio id="sfx-39" class="clip" src="assets/sfx/impact.wav" data-start="40.15" data-duration="0.9" data-track-index="10" data-volume="0.8"></audio>
-      <audio id="sfx-13" class="clip" src="assets/sfx/whoosh_c.wav" data-start="41.88" data-duration="0.5" data-track-index="9" data-volume="0.6"></audio>
-      <audio id="sfx-40" class="clip" src="assets/sfx/ding.wav" data-start="42.45" data-duration="1.2" data-track-index="9" data-volume="0.55"></audio>
-      <audio id="sfx-41" class="clip" src="assets/sfx/pop_a.wav" data-start="42.9" data-duration="0.12" data-track-index="10" data-volume="0.5"></audio>
+      <audio id="sfx-03" class="clip" src="assets/sfx/pop_b.wav" data-start="1.95" data-duration="0.12" data-track-index="9" data-volume="0.7"></audio>
+      <audio id="sfx-04" class="clip" src="assets/sfx/pop_a.wav" data-start="2.85" data-duration="0.12" data-track-index="9" data-volume="0.7"></audio>
+      <audio id="sfx-05" class="clip" src="assets/sfx/ding.wav" data-start="2.9" data-duration="1.2" data-track-index="10" data-volume="0.45"></audio>
+      <audio id="sfx-06" class="clip" src="assets/sfx/whoosh_b.wav" data-start="3.88" data-duration="0.38" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-14" class="clip" src="assets/sfx/swoosh.wav" data-start="4.3" data-duration="0.3" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-15" class="clip" src="assets/sfx/tick.wav" data-start="4.92" data-duration="0.05" data-track-index="9" data-volume="0.7"></audio>
+      <audio id="sfx-16" class="clip" src="assets/sfx/tick.wav" data-start="5.64" data-duration="0.05" data-track-index="9" data-volume="0.7"></audio>
+      <audio id="sfx-17" class="clip" src="assets/sfx/tick.wav" data-start="6.36" data-duration="0.05" data-track-index="9" data-volume="0.7"></audio>
+      <audio id="sfx-18" class="clip" src="assets/sfx/tick.wav" data-start="7.08" data-duration="0.05" data-track-index="9" data-volume="0.7"></audio>
+      <audio id="sfx-19" class="clip" src="assets/sfx/tick.wav" data-start="7.8" data-duration="0.05" data-track-index="9" data-volume="0.7"></audio>
+      <audio id="sfx-20" class="clip" src="assets/sfx/tick.wav" data-start="8.52" data-duration="0.05" data-track-index="9" data-volume="0.7"></audio>
+      <audio id="sfx-21" class="clip" src="assets/sfx/tick.wav" data-start="9.24" data-duration="0.05" data-track-index="9" data-volume="0.7"></audio>
+      <audio id="sfx-07" class="clip" src="assets/sfx/whoosh_c.wav" data-start="13.88" data-duration="0.5" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-22" class="clip" src="assets/sfx/swoosh.wav" data-start="14.3" data-duration="0.3" data-track-index="10" data-volume="0.6"></audio>
+      <audio id="sfx-23" class="clip" src="assets/sfx/pop_a.wav" data-start="15.02" data-duration="0.12" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-24" class="clip" src="assets/sfx/pop_b.wav" data-start="15.72" data-duration="0.12" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-25" class="clip" src="assets/sfx/pop_a.wav" data-start="16.42" data-duration="0.12" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-26" class="clip" src="assets/sfx/pop_b.wav" data-start="17.12" data-duration="0.12" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-27" class="clip" src="assets/sfx/pop_a.wav" data-start="17.82" data-duration="0.12" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-08" class="clip" src="assets/sfx/whoosh_a.wav" data-start="21.88" data-duration="0.45" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-28" class="clip" src="assets/sfx/pop_b.wav" data-start="22.3" data-duration="0.12" data-track-index="10" data-volume="0.7"></audio>
+      <audio id="sfx-29" class="clip" src="assets/sfx/swoosh.wav" data-start="22.65" data-duration="0.3" data-track-index="9" data-volume="0.55"></audio>
+      <audio id="sfx-09" class="clip" src="assets/sfx/whoosh_b.wav" data-start="26.88" data-duration="0.38" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-30" class="clip" src="assets/sfx/pop_a.wav" data-start="27.35" data-duration="0.12" data-track-index="9" data-volume="0.65"></audio>
+      <audio id="sfx-31" class="clip" src="assets/sfx/pop_b.wav" data-start="27.8" data-duration="0.12" data-track-index="9" data-volume="0.65"></audio>
+      <audio id="sfx-10" class="clip" src="assets/sfx/whoosh_c.wav" data-start="30.88" data-duration="0.5" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-32" class="clip" src="assets/sfx/impact.wav" data-start="31.3" data-duration="0.9" data-track-index="10" data-volume="0.55"></audio>
+      <audio id="sfx-33" class="clip" src="assets/sfx/pop_a.wav" data-start="31.8" data-duration="0.12" data-track-index="9" data-volume="0.65"></audio>
+      <audio id="sfx-11" class="clip" src="assets/sfx/whoosh_a.wav" data-start="34.88" data-duration="0.45" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-34" class="clip" src="assets/sfx/pop_b.wav" data-start="35.35" data-duration="0.12" data-track-index="9" data-volume="0.65"></audio>
+      <audio id="sfx-35" class="clip" src="assets/sfx/pop_a.wav" data-start="36.2" data-duration="0.12" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-36" class="clip" src="assets/sfx/pop_b.wav" data-start="36.6" data-duration="0.12" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-12" class="clip" src="assets/sfx/whoosh_b.wav" data-start="38.88" data-duration="0.38" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-37" class="clip" src="assets/sfx/chaching.wav" data-start="39.25" data-duration="1.1" data-track-index="10" data-volume="0.6"></audio>
+      <audio id="sfx-38" class="clip" src="assets/sfx/riser.wav" data-start="39.45" data-duration="1.2" data-track-index="9" data-volume="0.5"></audio>
+      <audio id="sfx-39" class="clip" src="assets/sfx/impact.wav" data-start="40.65" data-duration="0.9" data-track-index="10" data-volume="0.8"></audio>
+      <audio id="sfx-13" class="clip" src="assets/sfx/whoosh_c.wav" data-start="42.38" data-duration="0.5" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-40" class="clip" src="assets/sfx/ding.wav" data-start="42.95" data-duration="1.2" data-track-index="9" data-volume="0.55"></audio>
+      <audio id="sfx-41" class="clip" src="assets/sfx/pop_a.wav" data-start="43.4" data-duration="0.12" data-track-index="10" data-volume="0.5"></audio>
     </div>
 
     <script>
       const tl = gsap.timeline({ paused: true });
-      const S = { s1: 0.0, s2: 3.5, s3: 13.5, s4: 21.5, s5: 26.5, s6: 30.5, s7: 34.5, s8: 38.5, s9: 42.0 };
-      const D = { s1: 3.5, s2: 10.0, s3: 8.0, s4: 5.0, s5: 4.0, s6: 4.0, s7: 4.0, s8: 3.5, s9: 4.0 };
+      const S = { s1: 0.0, s2: 4.0, s3: 14.0, s4: 22.0, s5: 27.0, s6: 31.0, s7: 35.0, s8: 39.0, s9: 42.5 };
+      const D = { s1: 4.0, s2: 10.0, s3: 8.0, s4: 5.0, s5: 4.0, s6: 4.0, s7: 4.0, s8: 3.5, s9: 4.0 };
       const POP = "back.out(2.2)";
 
       // ---- every clip: quick punch-in 1.18 -> 1.04 (0.35s) then slow push; white flash on cuts
@@ -404,7 +405,7 @@
         tl.fromTo(w, { scale: 1.04 }, { scale: 1.09, duration: D[sid] - 0.35, ease: "none", immediateRender: false }, S[sid] + 0.35);
         if (i > 0) tl.fromTo("#flash-in", { opacity: 0.75 }, { opacity: 0, duration: 0.2, ease: "power1.out", immediateRender: false }, S[sid]);
       });
-      tl.fromTo("#prog-fill", { scaleX: 0 }, { scaleX: 1, duration: 46.0, ease: "none" }, 0);
+      tl.fromTo("#prog-fill", { scaleX: 0 }, { scaleX: 1, duration: 46.5, ease: "none" }, 0);
 
       // ---- S1 hook (headline already on frame 0)
       tl.fromTo("#s1-l1", { scale: 1 }, { keyframes: [{ scale: 1.1, duration: 0.06 }, { scale: 1, duration: 0.2, ease: "power2.out" }], transformOrigin: "50% 100%" }, 0.03);
@@ -413,13 +414,13 @@
       tl.fromTo("#s1-hl", { x: 0, y: 0 }, { keyframes: [{ x: 12, y: -8, duration: 0.04 }, { x: -10, y: 8, duration: 0.04 }, { x: 6, y: -4, duration: 0.04 }, { x: 0, y: 0, duration: 0.05 }] }, 0.04);
       tl.fromTo("#s1-sub", { opacity: 0, x: -700 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.45);
       tl.fromTo("#s1-shirtwrap", { opacity: 0, scale: 0.3, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: POP }, 0.9);
-      tl.to("#s1-tag-xl", { opacity: 0, duration: 0.05 }, 1.72);
-      tl.fromTo("#s1-tag-m", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 1.72);
-      tl.to("#s1-tag-m", { opacity: 0, duration: 0.05 }, 2.42);
-      tl.fromTo("#s1-tag-s", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 2.42);
-      tl.fromTo("#s1-tag", { scale: 1 }, { keyframes: [{ scale: 1.25, duration: 0.08 }, { scale: 1, duration: 0.18 }], svgOrigin: "206 156" }, 1.7);
-      tl.fromTo("#s1-tag", { scale: 1 }, { keyframes: [{ scale: 1.3, duration: 0.08 }, { scale: 1, duration: 0.2 }], svgOrigin: "206 156", immediateRender: false }, 2.4);
-      tl.fromTo("#s1-ok", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: POP, svgOrigin: "206 246" }, 2.48);
+      tl.to("#s1-tag-xl", { opacity: 0, duration: 0.05 }, 1.92);
+      tl.fromTo("#s1-tag-m", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 1.92);
+      tl.to("#s1-tag-m", { opacity: 0, duration: 0.05 }, 2.82);
+      tl.fromTo("#s1-tag-s", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 2.82);
+      tl.fromTo("#s1-tag", { scale: 1 }, { keyframes: [{ scale: 1.25, duration: 0.08 }, { scale: 1, duration: 0.18 }], svgOrigin: "206 156" }, 1.9);
+      tl.fromTo("#s1-tag", { scale: 1 }, { keyframes: [{ scale: 1.3, duration: 0.08 }, { scale: 1, duration: 0.2 }], svgOrigin: "206 156", immediateRender: false }, 2.8);
+      tl.fromTo("#s1-ok", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: POP, svgOrigin: "206 246" }, 2.88);
 
       // ---- S2 kalori table
       const s2 = S.s2;

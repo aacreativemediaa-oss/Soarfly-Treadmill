@@ -9,19 +9,23 @@ import sys, json
 OUT = sys.argv[1]
 
 # ---------------------------------------------------------------- timing
-SCENES = [  # id, clip file, start, duration
-    ("s1", "c1_hook", 0.0, 3.5),
-    ("s2", "c2_kalori", 3.5, 10.0),
-    ("s3", "c3_otot", 13.5, 8.0),
-    ("s4", "c4_tips", 21.5, 5.0),
-    ("s5", "c5_lipat", 26.5, 4.0),
-    ("s6", "c6_angkat", 30.5, 4.0),
-    ("s7", "c7_remote", 34.5, 4.0),
-    ("s8", "c8_harga", 38.5, 3.5),
-    ("s9", "c9_cta", 42.0, 4.0),
+_DUR = [  # id, clip file, duration
+    ("s1", "c1_hook", 4.0),
+    ("s2", "c2_kalori", 10.0),
+    ("s3", "c3_otot", 8.0),
+    ("s4", "c4_tips", 5.0),
+    ("s5", "c5_lipat", 4.0),
+    ("s6", "c6_angkat", 4.0),
+    ("s7", "c7_remote", 4.0),
+    ("s8", "c8_harga", 3.5),
+    ("s9", "c9_cta", 4.0),
 ]
-TOTAL = 46.0
+SCENES, _t = [], 0.0
+for _sid, _clip, _d in _DUR:
+    SCENES.append((_sid, _clip, round(_t, 3), _d)); _t += _d
+TOTAL = round(_t, 3)
 T = {sid: st for sid, _, st, _ in SCENES}
+DU = {sid: du for sid, _, _, du in SCENES}
 
 # ---------------------------------------------------------------- data
 # Briskwalk 15 minit: kcal = MET x 3.5 x kg / 200 x minit, MET 4.8 (2024 Adult Compendium)
@@ -47,9 +51,9 @@ def sfx(name, t, vol=0.8):
 sfx("impact", 0.02, 0.85)
 sfx("whoosh_a", 0.45, 0.7)
 sfx("pop_a", 0.95, 0.7)
-sfx("pop_b", 1.75, 0.7)
-sfx("pop_a", 2.45, 0.7)
-sfx("ding", 2.5, 0.45)
+sfx("pop_b", 1.95, 0.7)
+sfx("pop_a", 2.85, 0.7)
+sfx("ding", 2.9, 0.45)
 whooshes = ["whoosh_b", "whoosh_c", "whoosh_a"]
 for i, (sid, _, st, _) in enumerate(SCENES[1:]):
     sfx(whooshes[i % 3], st - 0.12, 0.6)
@@ -156,10 +160,9 @@ CARRY = '''<svg id="s6-icon" viewBox="0 0 160 160" width="150" height="150">
   <rect x="30" y="60" width="100" height="12" rx="5" fill="#7B2FFF" stroke="#000" stroke-width="4" transform="rotate(-8 80 66)"/>
 </svg>'''
 
-TAG = '''<svg class="tag-bg" viewBox="0 0 820 330" preserveAspectRatio="none">
-  <path d="M70 6 L800 6 Q814 6 814 20 L814 310 Q814 324 800 324 L70 324 L6 165 Z" fill="#FFD400" stroke="#000" stroke-width="10" stroke-linejoin="round"/>
-  <circle cx="74" cy="165" r="18" fill="#000"/>
-</svg>'''
+TAG = '''<svg class="tag-bg" viewBox="0 0 100 100" preserveAspectRatio="none">
+  <path d="M14 2 L98.5 2 L98.5 98 L14 98 L1.5 50 Z" fill="#FFD400" stroke="#000" stroke-width="9" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</svg><div class="tag-hole"></div>'''
 
 STAR = '<svg class="star" viewBox="-32 -32 64 64"><path d="M0 -30 Q4 -4 30 0 Q4 4 0 30 Q-4 4 -30 0 Q-4 -4 0 -30 Z" fill="#fff" stroke="#000" stroke-width="3"/></svg>'
 
@@ -297,14 +300,15 @@ html = f'''<!doctype html>
         box-shadow: 0 0 0 6px #000, inset 0 0 0 6px #000; }}
 
       /* s8 harga */
-      #s8-tagwrap {{ position: absolute; left: 130px; top: 360px; width: 820px; height: 330px; }}
-      .tag-bg {{ position: absolute; inset: 0; width: 820px; height: 330px; }}
-      #s8-tagtxt {{ position: absolute; left: 110px; right: 20px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center;
-        align-items: center; color: #000; line-height: 1.0; }}
-      #s8-tagtxt .a {{ font-size: 78px; }}
+      #s8-tagwrap {{ position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 380px; }}
+      .tag-bg {{ position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }}
+      .tag-hole {{ position: absolute; left: 44px; top: 50%; width: 30px; height: 30px; margin-top: -15px; border-radius: 50%; background: #000; }}
+      #s8-tagtxt {{ position: relative; padding: 22px 46px 26px 118px; display: flex; flex-direction: column; align-items: center;
+        color: #000; line-height: 1.0; white-space: nowrap; }}
+      #s8-tagtxt .a {{ font-size: 70px; }}
       #s8-tagtxt .b {{ font-size: 100px; }}
       .star {{ position: absolute; width: 64px; height: 64px; }}
-      #s8-stampwrap {{ position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 760px; }}
+      #s8-stampwrap {{ position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 690px; }}
       #s8-stamp {{ font-size: 92px; line-height: 1; padding: 18px 40px 22px; color: #fff; background: var(--red); border: 8px solid #fff;
         border-radius: 18px; box-shadow: 0 0 0 7px #000, 0 14px 0 7px rgba(0,0,0,.45); }}
 
@@ -323,14 +327,14 @@ html = f'''<!doctype html>
       <div id="vignette" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="1"></div>
 
       <!-- S1 HOOK -->
-      <div id="s1" class="clip scene" data-start="{T['s1']}" data-duration="3.5" data-track-index="2">
+      <div id="s1" class="clip scene" data-start="{T['s1']}" data-duration="{DU['s1']}" data-track-index="2">
         <div id="s1-hl" class="center hl stroke"><div id="s1-l1" class="c-cyan">15 MINIT</div><div id="s1-l2">BRISKWALK</div></div>
         <div id="s1-sub" class="blk"><div class="blk-bg"></div><div class="blk-txt">RAYA 2027 BOLEH PAKAI SAIZ S</div></div>
         <div id="s1-shirtwrap">{SHIRT}</div>
       </div>
 
       <!-- S2 EDUCATION 1: KALORI -->
-      <div id="s2" class="clip scene" data-start="{T['s2']}" data-duration="10" data-track-index="2">
+      <div id="s2" class="clip scene" data-start="{T['s2']}" data-duration="{DU['s2']}" data-track-index="2">
         <div id="s2-ttl" class="ttl">
           <div class="badge" id="s2-badge">1</div>
           <div class="blk" id="s2-blk"><div class="blk-bg"></div><div class="blk-txt">KALORI TERBAKAR<br><span class="c-yellow">15 MINIT BRISKWALK</span></div></div>
@@ -344,7 +348,7 @@ html = f'''<!doctype html>
       </div>
 
       <!-- S3 EDUCATION 2: OTOT -->
-      <div id="s3" class="clip scene" data-start="{T['s3']}" data-duration="8" data-track-index="2">
+      <div id="s3" class="clip scene" data-start="{T['s3']}" data-duration="{DU['s3']}" data-track-index="2">
         <div id="s3-ttl" class="ttl">
           <div class="badge" id="s3-badge">2</div>
           <div class="blk" id="s3-blk"><div class="blk-bg"></div><div class="blk-txt">OTOT YANG<br><span class="c-yellow">DILATIH SEMASA BRISKWALK</span></div></div>
@@ -360,28 +364,28 @@ html = f'''<!doctype html>
       </div>
 
       <!-- S4 TIPS -->
-      <div id="s4" class="clip scene" data-start="{T['s4']}" data-duration="5" data-track-index="2">
+      <div id="s4" class="clip scene" data-start="{T['s4']}" data-duration="{DU['s4']}" data-track-index="2">
         <div id="s4-badge">TIPS</div>
         <div id="s4-txt" class="blk"><div class="blk-bg"></div><div class="blk-txt">MULA DENGAN SPEED<br><span class="c-cyan">PERLAHAN DAHULU</span></div></div>
         <div id="s4-gwrap">{GAUGE}</div>
       </div>
 
       <!-- S5 USP: LIPAT -->
-      <div id="s5" class="clip scene" data-start="{T['s5']}" data-duration="4" data-track-index="2">
+      <div id="s5" class="clip scene" data-start="{T['s5']}" data-duration="{DU['s5']}" data-track-index="2">
         <div id="s5-hl" class="center hl stroke"><span class="c-cyan">BOLEH LIPAT</span></div>
         <div id="s5-sub" class="blk"><div class="blk-bg"></div><div class="blk-txt">&amp; SIMPAN ✓</div></div>
         <div id="s5-foldwrap">{FOLD}</div>
       </div>
 
       <!-- S6 USP: RINGAN -->
-      <div id="s6" class="clip scene" data-start="{T['s6']}" data-duration="4" data-track-index="2">
+      <div id="s6" class="clip scene" data-start="{T['s6']}" data-duration="{DU['s6']}" data-track-index="2">
         <div id="s6-hl" class="center hl stroke"><span class="c-yellow">TAK BERAT!</span></div>
         <div id="s6-sub" class="blk"><div class="blk-bg orange"></div><div class="blk-txt">BOLEH ANGKAT SEORANG</div></div>
         <div id="s6-iconwrap">{CARRY}</div>
       </div>
 
       <!-- S7 USP: REMOTE -->
-      <div id="s7" class="clip scene" data-start="{T['s7']}" data-duration="4" data-track-index="2">
+      <div id="s7" class="clip scene" data-start="{T['s7']}" data-duration="{DU['s7']}" data-track-index="2">
         <div id="s7-hl" class="center hl stroke">ADA <span class="c-cyan">REMOTE</span><br>CONTROL!</div>
         <div id="s7-pills">
           <div class="pill pill-cyan" id="s7-pill0">{CHECK}<span>START / STOP</span></div>
@@ -391,17 +395,18 @@ html = f'''<!doctype html>
       </div>
 
       <!-- S8 HARGA -->
-      <div id="s8" class="clip scene" data-start="{T['s8']}" data-duration="3.5" data-track-index="2">
-        <div id="s8-tagwrap">{TAG}<div id="s8-tagtxt"><div class="a">HARGA TENGAH</div><div class="b">PROMO!</div></div></div>
-        <div id="s8-star0" class="star" style="left:96px;top:320px">{STAR}</div>
-        <div id="s8-star1" class="star" style="left:920px;top:330px">{STAR}</div>
-        <div id="s8-star2" class="star" style="left:900px;top:660px">{STAR}</div>
-        <div id="s8-star3" class="star" style="left:150px;top:680px">{STAR}</div>
+      <div id="s8" class="clip scene" data-start="{T['s8']}" data-duration="{DU['s8']}" data-track-index="2">
+        <div id="s8-tagwrap">{TAG}<div id="s8-tagtxt"><div class="a">HARGA TENGAH</div><div class="b">PROMO!</div></div>
+          <div id="s8-star0" class="star" style="left:-14px;top:-40px">{STAR}</div>
+          <div id="s8-star1" class="star" style="right:-34px;top:-34px">{STAR}</div>
+          <div id="s8-star2" class="star" style="right:-30px;bottom:-34px">{STAR}</div>
+          <div id="s8-star3" class="star" style="left:70px;bottom:-44px">{STAR}</div>
+        </div>
         <div id="s8-stampwrap"><div id="s8-stamp">RUGI TAK GRAB!</div></div>
       </div>
 
       <!-- S9 CTA -->
-      <div id="s9" class="clip scene" data-start="{T['s9']}" data-duration="4" data-track-index="2">
+      <div id="s9" class="clip scene" data-start="{T['s9']}" data-duration="{DU['s9']}" data-track-index="2">
         <div id="s9-pill">{BAG}<span>CHECKOUT DI BEG KUNING</span></div>
         <div id="s9-arrowwrap">{ARROW}</div>
       </div>
@@ -433,13 +438,13 @@ html = f'''<!doctype html>
       tl.fromTo("#s1-hl", {{ x: 0, y: 0 }}, {{ keyframes: [{{ x: 12, y: -8, duration: 0.04 }}, {{ x: -10, y: 8, duration: 0.04 }}, {{ x: 6, y: -4, duration: 0.04 }}, {{ x: 0, y: 0, duration: 0.05 }}] }}, 0.04);
       tl.fromTo("#s1-sub", {{ opacity: 0, x: -700 }}, {{ opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }}, 0.45);
       tl.fromTo("#s1-shirtwrap", {{ opacity: 0, scale: 0.3, rotation: -20 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: POP }}, 0.9);
-      tl.to("#s1-tag-xl", {{ opacity: 0, duration: 0.05 }}, 1.72);
-      tl.fromTo("#s1-tag-m", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.05 }}, 1.72);
-      tl.to("#s1-tag-m", {{ opacity: 0, duration: 0.05 }}, 2.42);
-      tl.fromTo("#s1-tag-s", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.05 }}, 2.42);
-      tl.fromTo("#s1-tag", {{ scale: 1 }}, {{ keyframes: [{{ scale: 1.25, duration: 0.08 }}, {{ scale: 1, duration: 0.18 }}], svgOrigin: "206 156" }}, 1.7);
-      tl.fromTo("#s1-tag", {{ scale: 1 }}, {{ keyframes: [{{ scale: 1.3, duration: 0.08 }}, {{ scale: 1, duration: 0.2 }}], svgOrigin: "206 156", immediateRender: false }}, 2.4);
-      tl.fromTo("#s1-ok", {{ opacity: 0, scale: 0 }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: POP, svgOrigin: "206 246" }}, 2.48);
+      tl.to("#s1-tag-xl", {{ opacity: 0, duration: 0.05 }}, 1.92);
+      tl.fromTo("#s1-tag-m", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.05 }}, 1.92);
+      tl.to("#s1-tag-m", {{ opacity: 0, duration: 0.05 }}, 2.82);
+      tl.fromTo("#s1-tag-s", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.05 }}, 2.82);
+      tl.fromTo("#s1-tag", {{ scale: 1 }}, {{ keyframes: [{{ scale: 1.25, duration: 0.08 }}, {{ scale: 1, duration: 0.18 }}], svgOrigin: "206 156" }}, 1.9);
+      tl.fromTo("#s1-tag", {{ scale: 1 }}, {{ keyframes: [{{ scale: 1.3, duration: 0.08 }}, {{ scale: 1, duration: 0.2 }}], svgOrigin: "206 156", immediateRender: false }}, 2.8);
+      tl.fromTo("#s1-ok", {{ opacity: 0, scale: 0 }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: POP, svgOrigin: "206 246" }}, 2.88);
 
       // ---- S2 kalori table
       const s2 = S.s2;
