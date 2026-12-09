@@ -1,0 +1,6 @@
+footage/
+project/assets/clips/
+project/.hyperframes/
+node_modules/
+*.mp4
+!final/*.mp4
