@@ -6,3 +6,5 @@ node_modules/
 !final/*.mp4
 wanzar/project/assets/clips/
 wanzar/project/.hyperframes/
+pace/project/assets/source.mp4
+pace/project/.hyperframes/
