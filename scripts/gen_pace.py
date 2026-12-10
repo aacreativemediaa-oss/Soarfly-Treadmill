@@ -14,6 +14,9 @@ FIRST_CUT = 5.40
 
 # palette (format)
 PINK, GREEN, YELLOW, RED, ORANGE = "#ff2e7e", "#c6ff00", "#ffd400", "#ff3b30", "#ff8a00"
+PILL_ALPHA = 0.60  # pill background opacity (user request); text, icon and border stay solid
+def rgba(h, a=PILL_ALPHA):
+    h = h.lstrip('#'); return f"rgba({int(h[0:2],16)},{int(h[2:4],16)},{int(h[4:6],16)},{a})"
 
 # ---------------------------------------------------------------- pills: (start, end, slot, colour, text, icon)
 # start = the word the VO says it on; end = the next sentence's first word
@@ -113,11 +116,11 @@ html = f'''<!doctype html>
       .pill {{ display: inline-flex; align-items: center; gap: 10px; height: 60px; padding: 0 26px; border-radius: 999px; border: 4px solid #000;
         font-family: "MontserratX", sans-serif; font-weight: 900; font-size: 30px; line-height: 1; white-space: nowrap; box-shadow: 0 5px 0 rgba(0,0,0,.45); }}
       .pi {{ width: 30px; height: 30px; flex: none; }}
-      .p-white {{ background: #fff; color: #000; }}
-      .p-green {{ background: {GREEN}; color: #000; }}
-      .p-yellow {{ background: {YELLOW}; color: #000; }}
-      .p-red {{ background: {RED}; color: #fff; }}
-      .p-pink {{ background: {PINK}; color: #fff; }}
+      .p-white {{ background: {rgba('#ffffff')}; color: #000; }}
+      .p-green {{ background: {rgba(GREEN)}; color: #000; }}
+      .p-yellow {{ background: {rgba(YELLOW)}; color: #000; }}
+      .p-red {{ background: {rgba(RED)}; color: #fff; }}
+      .p-pink {{ background: {rgba(PINK)}; color: #fff; }}
 
       /* pace infographic */
       #info {{ z-index: 11; }}
