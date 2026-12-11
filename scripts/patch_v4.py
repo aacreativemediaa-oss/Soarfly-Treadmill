@@ -339,5 +339,37 @@ rep("""<div class="pill pill-cyan" id="s6-pill0">{CHECK}<span>SPEED +</span></di
     """<div class="pill pill-cyan" id="s6-pill0"><svg class="ico-check" viewBox="0 0 40 40"><path d="M20 6 L36 32 L4 32 Z" fill="#000"/></svg><span>SPEED +</span></div>""")
 rep("""<div class="pill pill-cyan" id="s6-pill1">{CHECK}<span>SPEED −</span></div>""",
     """<div class="pill pill-cyan" id="s6-pill1"><svg class="ico-check" viewBox="0 0 40 40"><path d="M4 8 L36 8 L20 34 Z" fill="#000"/></svg><span>SPEED −</span></div>""")
+
+# ------------------------------------------------------------------ user: kecilkan semua tulisan 20%
+rep("transform: scale(0.85); transform-origin: 540px 470px; }}", "transform: scale(0.68); transform-origin: 540px 450px; }}")
+rep("""    </style>""", """      /* ---- text -20% (user request) */
+      .stroke {{ -webkit-text-stroke: 10px #000; }}
+      .hl {{ font-size: 80px; }}
+      .blk-txt {{ font-size: 38px; padding: 11px 27px; }}
+      .ttl .blk-txt {{ padding: 10px 24px; }}
+      .badge {{ width: 84px; height: 84px; border-radius: 42px; font-size: 51px; line-height: 72px; }}
+      .pill {{ font-size: 26px; padding: 10px 21px 10px 14px; gap: 8px; }}
+      .ico-check {{ width: 27px; height: 27px; }}
+      #s1-num {{ font-size: 50px; top: 133px; }}
+      #s1-lbl {{ font-size: 16px; top: 192px; }}
+      #s1-sub {{ top: 485px; }}
+      #s4-badge {{ font-size: 50px; padding: 11px 32px 13px; }}
+      #s4-txt {{ top: 392px; }}
+      #s5-sub, #s6-sub, #s7-sub {{ top: 398px; }}
+      #s6-lcd {{ width: 200px; padding: 11px 0 13px; }}
+      #s6-lcd .lab, #s6-lcd .unit {{ font-size: 18px; letter-spacing: 2px; }}
+      #s6-spd {{ font-size: 70px; }}
+      .zz {{ font-size: 43px; }}
+      #s8-tagtxt {{ padding: 18px 37px 21px 94px; }}
+      #s8-tagtxt .a {{ font-size: 56px; }}
+      #s8-tagtxt .b {{ font-size: 80px; }}
+      .tag-hole {{ left: 35px; width: 24px; height: 24px; margin-top: -12px; }}
+      #s8-stampwrap {{ top: 620px; }}
+      #s8-stamp {{ font-size: 74px; padding: 14px 32px 18px; border-width: 6px; }}
+      #s9-pill {{ font-size: 38px; padding: 14px 27px 14px 19px; gap: 13px; }}
+      .bag {{ width: 45px; height: 48px; }}
+    </style>""")
+rep('<div class="zz" id="s7-z1" style="left:190px;top:-60px;font-size:44px">Z</div>', '<div class="zz" id="s7-z1" style="left:186px;top:-52px;font-size:35px">Z</div>')
+rep('<div class="zz" id="s7-z2" style="left:222px;top:-102px;font-size:34px">Z</div>', '<div class="zz" id="s7-z2" style="left:214px;top:-88px;font-size:27px">Z</div>')
 open('scripts/gen_index_v4.py', 'w').write(s)
 print("ok")
