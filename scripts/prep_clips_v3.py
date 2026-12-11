@@ -9,9 +9,9 @@ CLIPS = [
  ("x4_tips",   "video_20260908_185312", 0.5, 5.0, False),
  ("x5_lipat",  "video_20260908_190344", 2.2, 4.0, False),
  ("x6_angkat", "video_20260908_190313", 4.0, 4.0, False),
- ("x7_remote", "video_20260908_185124", 7.6, 4.0, False),
+ ("x7_remote", "video_20260908_185124", 8.4, 4.0, False),
  ("x8_harga",  "video_20260908_185941", 5.0, 3.5, False),
- ("x9_cta",    "video_20260908_184343", 6.5, 4.0, False),
+ ("x9_cta",    "video_20260908_185941", 14.5, 4.0, False),
 ]
 TARGET = -57.0
 def lufs(path):

@@ -351,6 +351,7 @@ html = f'''<!doctype html>
         font-family: "MontserratX", "Montserrat", sans-serif; font-weight: 900; font-size: 47px; line-height: 1; white-space: nowrap; }}
       .bag {{ width: 56px; height: 60px; }}
       #s9-arrowwrap {{ position: absolute; left: 110px; top: 1560px; width: 120px; height: 170px; }}
+      .igwrap {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(0.85); transform-origin: 540px 470px; }}
     </style>
   </head>
   <body>
@@ -378,11 +379,11 @@ html = f'''<!doctype html>
           <div class="blk" id="s2-blk"><div class="blk-bg"></div><div class="blk-txt">KALORI TERBAKAR<br><span class="c-cyan">10,000 LANGKAH SEHARI</span></div></div>
         </div>
         <div id="s2-flame" class="flame">{FLAME}</div>
-        <div id="s2-panel">
+        <div class="igwrap" id="s2-ig"><div id="s2-panel">
           <div class="thead"><span>BERAT BADAN</span><span>KALORI (KCAL)*</span></div>
 {chr(10).join(rows)}
         </div>
-        <div id="s2-note">*Anggaran pada speed {dec(REF_MPH * 1.609344)} km/j (±{int(round(REF_MIN))} minit) · formula ACSM<br>Sumber: CADENCE-Adults (Tudor-Locke et al. 2019)</div>
+        <div id="s2-note">*Anggaran pada speed {dec(REF_MPH * 1.609344)} km/j (±{int(round(REF_MIN))} minit) · formula ACSM<br>Sumber: CADENCE-Adults (Tudor-Locke et al. 2019)</div></div>
       </div>
 
       <!-- S3 EDUCATION 2: JARAK & MASA -->
@@ -391,11 +392,11 @@ html = f'''<!doctype html>
           <div class="badge" id="s3-badge">2</div>
           <div class="blk" id="s3-blk"><div class="blk-bg"></div><div class="blk-txt">JARAK &amp; MASA 10,000 LANGKAH<br><span class="c-cyan">IKUT SPEED TREADMILL</span></div></div>
         </div>
-        <div id="s3-panel">
+        <div class="igwrap" id="s3-ig"><div id="s3-panel">
           <div class="thead"><span>SPEED</span><span>JARAK*</span><span>MASA*</span></div>
 {chr(10).join(srows)}
         </div>
-        <div id="s3-note">*Anggaran ikut purata langkah seminit di treadmill<br>Sumber: CADENCE-Adults (Tudor-Locke et al. 2019)</div>
+        <div id="s3-note">*Anggaran ikut purata langkah seminit di treadmill<br>Sumber: CADENCE-Adults (Tudor-Locke et al. 2019)</div></div>
       </div>
 
       <!-- S4 TIPS -->

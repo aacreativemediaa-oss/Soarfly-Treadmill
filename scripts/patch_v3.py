@@ -202,5 +202,12 @@ rep('tl.fromTo(sel, {{ fill: "#55556e" }}, {{ fill: "#FF5A36", duration: 0.2 }}'
 rep('''for _a, _b in {"#7B2FFF": "#1F3BFF", "#FF6B00": "#00C46A", "#00D1FF": "#7CFFC4", "#FF2D55": "#E4002B"}.items():''',
     '''for _a, _b in {"#7B2FFF": "#E5007D", "#FF6B00": "#00BFA6", "#00D1FF": "#B8FF1F", "#FF2D55": "#FF3B1F", "#1F3BFF": "#E5007D", "#00C46A": "#00BFA6", "#FF5A36": "#FF3B1F", "#7CFFC4": "#B8FF1F"}.items():''')
 rep('print("kcal", KCAL, "sfx", len(SFX))', 'print("kcal", KCAL, "speeds", [(dec(a), dec(b), hm(c)) for a, b, c in SPEEDS], "sfx", len(SFX))')
+
+# ------------------------------------------------------------------ infographic scale (user: kecilkan sikit)
+rep('<div id="s2-panel">', '<div class="igwrap" id="s2-ig"><div id="s2-panel">')
+rep('formula ACSM<br>Sumber: CADENCE-Adults (Tudor-Locke et al. 2019)</div>', 'formula ACSM<br>Sumber: CADENCE-Adults (Tudor-Locke et al. 2019)</div></div>')
+rep('<div id="s3-panel">', '<div class="igwrap" id="s3-ig"><div id="s3-panel">')
+rep('di treadmill<br>Sumber: CADENCE-Adults (Tudor-Locke et al. 2019)</div>', 'di treadmill<br>Sumber: CADENCE-Adults (Tudor-Locke et al. 2019)</div></div>')
+rep('    </style>', '      .igwrap {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(0.85); transform-origin: 540px 470px; }}\n    </style>')
 open('scripts/gen_index_v3.py', 'w').write(s)
 print("ok")
