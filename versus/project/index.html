@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf") format("truetype"); font-weight: 400; }
+      @font-face { font-family: "MontserratX"; src: url("assets/fonts/Montserrat.ttf") format("truetype"); font-weight: 100 900; }
+      :root {
+        --violet: #0057FF; --orange: #FF5A00; --cyan: #7DF9FF; --yellow: #FFD400; --red: #FF1F3D; --ink: #0b0b12;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Anton", sans-serif; color: #fff; }
+      .vwrap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 1; }
+      .vid { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #vignette { position: absolute; inset: 0; z-index: 5; pointer-events: none;
+        background: radial-gradient(ellipse 75% 60% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%),
+                    linear-gradient(180deg, rgba(0,0,0,.38) 0%, rgba(0,0,0,0) 32%, rgba(0,0,0,0) 70%, rgba(0,0,0,.3) 100%); }
+      .scene { position: absolute; inset: 0; z-index: 10; }
+      #flash { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+      #flash-in { position: absolute; inset: 0; background: #fff; opacity: 0; }
+      #prog { position: absolute; left: 0; top: 0; width: 1080px; height: 12px; z-index: 30; background: rgba(0,0,0,.35); }
+      #prog-fill { position: absolute; left: 0; top: 0; width: 1080px; height: 12px; background: linear-gradient(90deg, var(--violet), var(--orange)); transform-origin: 0 50%; }
+
+      .stroke { -webkit-text-stroke: 12px #000; paint-order: stroke fill; }
+      .center { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; text-align: center; }
+      .hl { font-size: 100px; line-height: 1.02; letter-spacing: 1px; text-transform: uppercase; }
+      .blk { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; }
+      .blk-bg { position: absolute; inset: 0; background: var(--violet); border: 5px solid #000; border-radius: 10px; transform: skewX(-8deg); box-shadow: 0 10px 0 rgba(0,0,0,.45); }
+      .blk-bg.orange { background: var(--orange); }
+      .blk-txt { position: relative; font-size: 47px; line-height: 1.12; padding: 14px 34px; text-align: center; color: #fff; letter-spacing: .5px; }
+      .c-cyan { color: var(--cyan); } .c-coral { color: #FF1F3D; } .c-yellow { color: var(--yellow); } .c-orange { color: var(--orange); }
+
+      .badge { position: absolute; width: 104px; height: 104px; border-radius: 52px; background: var(--orange); border: 6px solid #000;
+        font-size: 64px; line-height: 90px; text-align: center; color: #fff; box-shadow: 0 8px 0 rgba(0,0,0,.45); }
+      .pill { display: inline-flex; align-items: center; gap: 10px; font-family: "MontserratX", "Montserrat", sans-serif; font-weight: 900;
+        font-size: 32px; padding: 12px 26px 12px 18px; border-radius: 999px; border: 5px solid #000; box-shadow: 0 6px 0 rgba(0,0,0,.45); }
+      .pill-cyan { background: var(--cyan); color: #000; }
+      .pill-white { background: #fff; color: #000; }
+      .ico-check { width: 34px; height: 34px; color: #000; }
+
+      /* s1 hook */
+      #s1-hl { top: 290px; }
+      #s1-hl .vs { font-size: 56px; color: var(--yellow); margin-right: 14px; vertical-align: 6px; }
+      #s1-sub { top: 560px; }
+      #s1-icons { position: absolute; left: 0; width: 1080px; top: 1480px; display: flex; justify-content: center; gap: 56px; }
+      .hico { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+      .hico .pico { width: 124px; height: 124px; }
+      .hico span { font-family: "MontserratX", sans-serif; font-weight: 900; font-size: 24px; letter-spacing: 1.5px; color: #fff;
+        background: rgba(11,11,18,.86); border: 4px solid #000; border-radius: 999px; padding: 6px 16px; }
+
+      /* s2 perbezaan (table) + s3 kasut: titles */
+      .ttl { position: absolute; left: 76px; top: 300px; display: flex; align-items: center; gap: 22px; }
+      .ttl .badge { position: relative; flex: none; }
+      .ttl .blk { position: relative; margin: 0; }
+      .ttl .blk-txt { text-align: left; padding: 12px 30px; }
+      .thead { display: flex; justify-content: space-between; font-family: "MontserratX", "Montserrat", sans-serif; font-weight: 900; font-size: 25px;
+        letter-spacing: 2px; color: var(--cyan); padding: 4px 6px 10px; border-bottom: 3px solid rgba(255,255,255,.18); }
+      .pico { width: 100%; height: 100%; }
+
+      #s2-panel { position: absolute; left: 40px; top: 470px; width: 1000px; padding: 16px 26px 18px; background: rgba(11,11,18,.88);
+        border: 5px solid #000; border-radius: 30px; box-shadow: 0 0 0 5px var(--violet), 0 14px 0 rgba(0,0,0,.45); }
+      .bhr { display: flex; padding-left: 176px; padding-bottom: 12px; border-bottom: 3px solid rgba(255,255,255,.18); }
+      .bh { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+      .bhi { width: 92px; height: 92px; }
+      .bhn { font-size: 44px; line-height: 1; }
+      .bh-cyan .bhn { color: var(--cyan); } .bh-orange .bhn { color: var(--orange); } .bh-red .bhn { color: var(--red); }
+      .br { display: flex; align-items: center; min-height: 124px; border-bottom: 2px solid rgba(255,255,255,.1); }
+      .br:last-child { border-bottom: 0; }
+      .bl { width: 176px; flex: none; font-family: "MontserratX", sans-serif; font-weight: 900; font-size: 26px; letter-spacing: 2px; color: var(--cyan); }
+      .bc { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; }
+      .bv { font-size: 50px; line-height: 1; white-space: nowrap; }
+      .bv small { display: block; font-family: "MontserratX", sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 1.5px; margin-top: 6px; color: rgba(255,255,255,.7); }
+      .mtr { display: flex; gap: 8px; }
+      .mtr i { display: block; width: 46px; height: 22px; border-radius: 6px; background: rgba(255,255,255,.14); border: 3px solid #000; }
+      .mtr i.on.cyan { background: var(--cyan); } .mtr i.on.orange { background: var(--orange); } .mtr i.on.red { background: var(--red); }
+      .bw { font-family: "MontserratX", sans-serif; font-weight: 900; font-size: 22px; letter-spacing: 1px; }
+      .bk { font-family: "MontserratX", sans-serif; font-weight: 800; font-size: 25px; line-height: 1.25; }
+      #s2-note, #s3-note { position: absolute; left: 40px; width: 1000px; text-align: center; font-family: "MontserratX", sans-serif;
+        font-weight: 800; font-size: 24px; line-height: 1.35; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.9); }
+      #s2-note { top: 1260px; }
+
+      #s3-panel { position: absolute; left: 40px; top: 470px; width: 1000px; padding: 10px 30px 14px; background: rgba(11,11,18,.88);
+        border: 5px solid #000; border-radius: 30px; box-shadow: 0 0 0 5px var(--orange), 0 14px 0 rgba(0,0,0,.45); }
+      .sc { display: flex; align-items: center; gap: 26px; padding: 20px 0; border-bottom: 2px solid rgba(255,255,255,.1); }
+      .sc:last-child { border-bottom: 0; }
+      .scw { width: 270px; height: 130px; flex: none; }
+      .shoe { width: 270px; height: 130px; overflow: visible; }
+      .sct { flex: 1; }
+      .chip { display: inline-block; font-family: "MontserratX", sans-serif; font-weight: 900; font-size: 22px; letter-spacing: 2px; color: #000;
+        padding: 5px 14px; border-radius: 999px; border: 3px solid #000; }
+      .chip-cyan { background: var(--cyan); } .chip-orange { background: var(--orange); } .chip-red { background: var(--red); color: #fff; }
+      .scn { font-size: 48px; line-height: 1.05; margin-top: 8px; }
+      .scb { font-family: "MontserratX", sans-serif; font-weight: 800; font-size: 25px; line-height: 1.35; margin-top: 8px; color: rgba(255,255,255,.88); }
+      #s3-note { top: 1250px; }
+
+      /* s4 tips */
+      #s4-badge { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 290px; font-size: 62px; line-height: 1;
+        padding: 14px 40px 16px; background: var(--cyan); color: #000; border: 6px solid #000; border-radius: 18px; box-shadow: 0 8px 0 rgba(0,0,0,.45); }
+      #s4-txt { top: 420px; }
+      #s4-gwrap { position: absolute; left: 270px; top: 1225px; width: 440px; height: 250px; }
+      #s4-hwrap { position: absolute; left: 740px; top: 1245px; width: 130px; height: 130px; }
+
+      /* s5 kompak depan TV */
+      #s5-hl { top: 300px; }
+      #s5-sub { top: 418px; }
+      #s5-tvwrap { position: absolute; left: 846px; top: 520px; width: 150px; height: 132px; }
+      /* s6 remote speed */
+      #s6-hl { top: 300px; }
+      #s6-sub { top: 418px; }
+      #s6-pills { position: absolute; left: 0; width: 1080px; top: 1450px; display: flex; justify-content: center; gap: 18px; }
+      #s6-lcd { position: absolute; left: 70px; top: 560px; width: 250px; padding: 14px 0 16px; text-align: center; background: rgba(11,11,18,.9);
+        border: 5px solid #000; border-radius: 22px; box-shadow: 0 0 0 5px var(--cyan), 0 10px 0 rgba(0,0,0,.45); }
+      #s6-lcd .lab, #s6-lcd .unit { font-family: "MontserratX", sans-serif; font-weight: 900; font-size: 22px; letter-spacing: 3px; color: var(--cyan); }
+      #s6-spd { font-size: 88px; line-height: 1.05; color: #fff; }
+      /* s7 senyap */
+      #s7-hl { top: 300px; }
+      #s7-sub { top: 418px; }
+      #s7-icowrap { position: absolute; left: 110px; top: 640px; width: 150px; height: 150px; }
+      .zz { position: absolute; font-size: 54px; color: #fff; -webkit-text-stroke: 8px #000; paint-order: stroke fill; }
+
+
+      /* s8 harga */
+      #s8-tagwrap { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 380px; }
+      .tag-bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+      .tag-hole { position: absolute; left: 44px; top: 50%; width: 30px; height: 30px; margin-top: -15px; border-radius: 50%; background: #000; }
+      #s8-tagtxt { position: relative; padding: 22px 46px 26px 118px; display: flex; flex-direction: column; align-items: center;
+        color: #000; line-height: 1.0; white-space: nowrap; }
+      #s8-tagtxt .a { font-size: 70px; }
+      #s8-tagtxt .b { font-size: 100px; }
+      .star { position: absolute; width: 64px; height: 64px; }
+      #s8-stampwrap { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 690px; }
+      #s8-stamp { font-size: 92px; line-height: 1; padding: 18px 40px 22px; color: #fff; background: var(--red); border: 8px solid #fff;
+        border-radius: 18px; box-shadow: 0 0 0 7px #000, 0 14px 0 7px rgba(0,0,0,.45); }
+
+      /* s9 cta */
+      #s9-pill { position: absolute; left: 40px; top: 1430px; display: flex; align-items: center; gap: 16px; padding: 18px 34px 18px 24px;
+        background: var(--yellow); color: #000; border: 6px solid #000; border-radius: 999px; box-shadow: 0 10px 0 rgba(0,0,0,.5);
+        font-family: "MontserratX", "Montserrat", sans-serif; font-weight: 900; font-size: 47px; line-height: 1; white-space: nowrap; }
+      .bag { width: 56px; height: 60px; }
+      #s9-arrowwrap { position: absolute; left: 110px; top: 1560px; width: 120px; height: 170px; }
+      .igwrap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(0.8); transform-origin: 540px 450px; }
+      /* ---- text -20% (user request) */
+      .stroke { -webkit-text-stroke: 10px #000; }
+      .hl { font-size: 80px; }
+      .blk-txt { font-size: 38px; padding: 11px 27px; }
+      .ttl .blk-txt { padding: 10px 24px; }
+      .badge { width: 84px; height: 84px; border-radius: 42px; font-size: 51px; line-height: 72px; }
+      .pill { font-size: 26px; padding: 10px 21px 10px 14px; gap: 8px; }
+      .ico-check { width: 27px; height: 27px; }
+      #s1-num { font-size: 50px; top: 133px; }
+      #s1-lbl { font-size: 16px; top: 192px; }
+      #s1-sub { top: 560px; }
+      #s4-badge { font-size: 50px; padding: 11px 32px 13px; }
+      #s4-txt { top: 392px; }
+      #s5-sub, #s6-sub, #s7-sub { top: 398px; }
+      #s6-lcd { width: 200px; padding: 11px 0 13px; }
+      #s6-lcd .lab, #s6-lcd .unit { font-size: 18px; letter-spacing: 2px; }
+      #s6-spd { font-size: 70px; }
+      .zz { font-size: 43px; }
+      #s8-tagtxt { padding: 18px 37px 21px 94px; }
+      #s8-tagtxt .a { font-size: 56px; }
+      #s8-tagtxt .b { font-size: 80px; }
+      .tag-hole { left: 35px; width: 24px; height: 24px; margin-top: -12px; }
+      #s8-stampwrap { top: 620px; }
+      #s8-stamp { font-size: 74px; padding: 14px 32px 18px; border-width: 6px; }
+      #s9-pill { font-size: 38px; padding: 14px 27px 14px 19px; gap: 13px; }
+      .bag { width: 45px; height: 48px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="44.0" data-width="1080" data-height="1920">
+      <div class="vwrap" id="vw-s1">
+        <video id="v-s1" class="clip vid" src="assets/clips/z1_hook.mp4" data-start="0.0" data-duration="4.0" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+      </div>
+      <div class="vwrap" id="vw-s2">
+        <video id="v-s2" class="clip vid" src="assets/clips/z2_beza.mp4" data-start="4.0" data-duration="10.0" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+      </div>
+      <div class="vwrap" id="vw-s3">
+        <video id="v-s3" class="clip vid" src="assets/clips/z3_kasut.mp4" data-start="14.0" data-duration="6.0" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+      </div>
+      <div class="vwrap" id="vw-s4">
+        <video id="v-s4" class="clip vid" src="assets/clips/z4_tips.mp4" data-start="20.0" data-duration="5.0" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+      </div>
+      <div class="vwrap" id="vw-s5">
+        <video id="v-s5" class="clip vid" src="assets/clips/z5_tv.mp4" data-start="25.0" data-duration="4.0" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+      </div>
+      <div class="vwrap" id="vw-s6">
+        <video id="v-s6" class="clip vid" src="assets/clips/z6_remote.mp4" data-start="29.0" data-duration="3.5" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+      </div>
+      <div class="vwrap" id="vw-s7">
+        <video id="v-s7" class="clip vid" src="assets/clips/z7_senyap.mp4" data-start="32.5" data-duration="4.0" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+      </div>
+      <div class="vwrap" id="vw-s8">
+        <video id="v-s8" class="clip vid" src="assets/clips/z8_harga.mp4" data-start="36.5" data-duration="3.5" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+      </div>
+      <div class="vwrap" id="vw-s9">
+        <video id="v-s9" class="clip vid" src="assets/clips/z9_cta.mp4" data-start="40.0" data-duration="4.0" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+      </div>
+
+      <div id="vignette" class="clip" data-start="0" data-duration="44.0" data-track-index="1"></div>
+
+      <!-- S1 HOOK -->
+      <div id="s1" class="clip scene" data-start="0.0" data-duration="4.0" data-track-index="2">
+        <div id="s1-hl" class="center hl stroke"><div id="s1-l1" class="c-cyan">BRISKWALK</div><div id="s1-l2"><span class="vs">VS</span><span class="c-orange">JOGGING</span></div><div id="s1-l3"><span class="vs">VS</span>RUNNING</div></div>
+        <div id="s1-sub" class="blk"><div class="blk-bg"></div><div class="blk-txt">MANA SESUAI UNTUK ANDA?</div></div>
+        <div id="s1-icons">
+          <div class="hico" id="s1-i0"><svg class="pico" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#7DF9FF" stroke="#000" stroke-width="5"/><g fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M48 30 L50 62"/><path d="M52 36 L40 54 M52 36 L64 52"/><path d="M50 62 L40 92 M50 62 L62 92"/></g><circle cx="52" cy="20" r="9" fill="#000"/></svg><span>JALAN</span></div>
+          <div class="hico" id="s1-i1"><svg class="pico" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#FF5A00" stroke="#000" stroke-width="5"/><g fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M52 30 L50 60"/><path d="M54 34 L38 46 L44 58 M54 34 L68 44 L76 34"/><path d="M50 60 L36 78 L30 94 M50 60 L66 76 L64 94"/></g><circle cx="56" cy="20" r="9" fill="#000"/></svg><span>JOG</span></div>
+          <div class="hico" id="s1-i2"><svg class="pico" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#FF1F3D" stroke="#000" stroke-width="5"/><g fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M58 30 L50 58"/><path d="M58 34 L38 40 L40 56 M58 34 L74 46 L86 36"/><path d="M50 58 L28 70 L18 88 M50 58 L72 76 L70 96"/></g><circle cx="62" cy="20" r="9" fill="#000"/></svg><span>LARI</span></div>
+        </div>
+      </div>
+
+      <!-- S2 EDUCATION 1: PERBEZAAN -->
+      <div id="s2" class="clip scene" data-start="4.0" data-duration="10.0" data-track-index="2">
+        <div id="s2-ttl" class="ttl">
+          <div class="badge" id="s2-badge">1</div>
+          <div class="blk" id="s2-blk"><div class="blk-bg"></div><div class="blk-txt">APA BEZANYA?<br><span class="c-cyan">SPEED · PACE · INTENSITI</span></div></div>
+        </div>
+        <div class="igwrap" id="s2-ig"><div id="s2-panel">
+          <div class="bhr"><div class="bh bh-cyan" id="s2-h0"><div class="bhi"><svg class="pico" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#7DF9FF" stroke="#000" stroke-width="5"/><g fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M48 30 L50 62"/><path d="M52 36 L40 54 M52 36 L64 52"/><path d="M50 62 L40 92 M50 62 L62 92"/></g><circle cx="52" cy="20" r="9" fill="#000"/></svg></div><div class="bhn">BRISKWALK</div></div><div class="bh bh-orange" id="s2-h1"><div class="bhi"><svg class="pico" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#FF5A00" stroke="#000" stroke-width="5"/><g fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M52 30 L50 60"/><path d="M54 34 L38 46 L44 58 M54 34 L68 44 L76 34"/><path d="M50 60 L36 78 L30 94 M50 60 L66 76 L64 94"/></g><circle cx="56" cy="20" r="9" fill="#000"/></svg></div><div class="bhn">JOGGING</div></div><div class="bh bh-red" id="s2-h2"><div class="bhi"><svg class="pico" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#FF1F3D" stroke="#000" stroke-width="5"/><g fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M58 30 L50 58"/><path d="M58 34 L38 40 L40 56 M58 34 L74 46 L86 36"/><path d="M50 58 L28 70 L18 88 M50 58 L72 76 L70 96"/></g><circle cx="62" cy="20" r="9" fill="#000"/></svg></div><div class="bhn">RUNNING</div></div></div>
+          <div class="br" id="s2-row0"><div class="bl">SPEED</div><div class="bc"><div class="bv">5,6–6,3<small>KM/J</small></div></div><div class="bc"><div class="bv">6,4–7,9<small>KM/J</small></div></div><div class="bc"><div class="bv">8,0+<small>KM/J</small></div></div></div>
+          <div class="br" id="s2-row1"><div class="bl">PACE</div><div class="bc"><div class="bv">9:31–10:43<small>MIN/KM</small></div></div><div class="bc"><div class="bv">7:36–9:22<small>MIN/KM</small></div></div><div class="bc"><div class="bv">≤7:30<small>MIN/KM</small></div></div></div>
+          <div class="br" id="s2-row2"><div class="bl">INTENSITI</div><div class="bc"><div class="mtr"><i class="on cyan"></i><i class=""></i><i class=""></i></div><div class="bw">SEDERHANA</div></div><div class="bc"><div class="mtr"><i class="on orange"></i><i class="on orange"></i><i class=""></i></div><div class="bw">TINGGI</div></div><div class="bc"><div class="mtr"><i class="on red"></i><i class="on red"></i><i class="on red"></i></div><div class="bw">PALING TINGGI</div></div></div>
+          <div class="br" id="s2-row3"><div class="bl">KAKI</div><div class="bc"><div class="bk">Sentiasa 1 kaki<br>di lantai</div></div><div class="bc"><div class="bk">Ada fasa<br>melayang</div></div><div class="bc"><div class="bk">Fasa melayang<br>lebih lama</div></div></div>
+        </div>
+        <div id="s2-note">*Anggaran untuk dewasa, treadmill rata<br>Sumber: 2024 Adult Compendium · CDC · Novacheck (1998)</div></div>
+      </div>
+
+      <!-- S3 EDUCATION 2: KASUT -->
+      <div id="s3" class="clip scene" data-start="14.0" data-duration="6.0" data-track-index="2">
+        <div id="s3-ttl" class="ttl">
+          <div class="badge" id="s3-badge">2</div>
+          <div class="blk" id="s3-blk"><div class="blk-bg"></div><div class="blk-txt">KASUT YANG SESUAI<br><span class="c-cyan">IKUT AKTIVITI</span></div></div>
+        </div>
+        <div class="igwrap" id="s3-ig"><div id="s3-panel">
+          <div class="sc" id="s3-card0">
+            <div class="scw" id="s3-shoe0"><svg class="shoe" viewBox="-50 0 300 145"><path d="M26 96 L40 40 Q56 30 76 40 L110 62 Q140 72 170 74 L214 80 Q236 86 236 106 L236 114 L26 114 Z" fill="#7DF9FF" stroke="#000" stroke-width="6" stroke-linejoin="round"/><path d="M20 112 L236 112 Q240 128 226 132 L32 132 Q16 130 20 112 Z" fill="#fff" stroke="#000" stroke-width="6"/><path d="M90 50 L78 66 M108 58 L96 74 M126 64 L114 80" stroke="#000" stroke-width="6" stroke-linecap="round"/></svg></div>
+            <div class="sct"><div class="chip chip-cyan">BRISKWALK</div><div class="scn">KASUT WALKING</div>
+              <div class="scb">✓ Sokongan arch stabil<br>✓ Tapak rata, kusyen hentakan bagus</div></div>
+          </div>
+          <div class="sc" id="s3-card1">
+            <div class="scw" id="s3-shoe1"><svg class="shoe" viewBox="-50 0 300 145"><path d="M22 86 L36 32 Q52 22 72 32 L108 56 Q140 68 172 72 L214 80 Q236 86 236 106 L236 114 L22 104 Z" fill="#FF5A00" stroke="#000" stroke-width="6" stroke-linejoin="round"/><path d="M14 100 L236 112 Q242 130 226 134 L30 138 Q8 134 14 100 Z" fill="#fff" stroke="#000" stroke-width="6"/><path d="M90 50 L78 66 M108 58 L96 74 M126 64 L114 80" stroke="#000" stroke-width="6" stroke-linecap="round"/></svg></div>
+            <div class="sct"><div class="chip chip-orange">JOGGING</div><div class="scn">KASUT RUNNING (KUSYEN)</div>
+              <div class="scb">✓ Kusyen tumit lebih tebal<br>✓ Beza tinggi tumit–jari 10–12 mm</div></div>
+          </div>
+          <div class="sc" id="s3-card2">
+            <div class="scw" id="s3-shoe2"><svg class="shoe" viewBox="-50 0 300 145"><path d="M-6 58 L-40 58" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M-10 76 L-50 76" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M-14 94 L-60 94" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M30 96 L52 36 Q70 26 90 36 L124 58 Q156 68 186 70 L222 74 Q244 80 240 102 L240 106 L30 110 Z" fill="#FF1F3D" stroke="#000" stroke-width="6" stroke-linejoin="round"/><path d="M24 108 L240 104 Q246 120 230 126 L40 132 Q20 130 24 108 Z" fill="#fff" stroke="#000" stroke-width="6"/><path d="M90 50 L78 66 M108 58 L96 74 M126 64 L114 80" stroke="#000" stroke-width="6" stroke-linecap="round"/></svg></div>
+            <div class="sct"><div class="chip chip-red">RUNNING</div><div class="scn">KASUT RUNNING IKUT GAYA KAKI</div>
+              <div class="scb">✓ Neutral / stability / motion control<br>✓ Tukar kasut setiap ±800 km</div></div>
+          </div>
+        </div>
+        <div id="s3-note">*Panduan umum. Sumber: AAOS OrthoInfo – Athletic Shoes</div></div>
+      </div>
+
+      <!-- S4 TIPS -->
+      <div id="s4" class="clip scene" data-start="20.0" data-duration="5.0" data-track-index="2">
+        <div id="s4-badge">TIPS</div>
+        <div id="s4-txt" class="blk"><div class="blk-bg"></div><div class="blk-txt">PAKAI KASUT<br><span class="c-cyan">WALAUPUN TREADMILL DALAM RUMAH</span></div></div>
+        <div id="s4-gwrap"><svg id="s4-shoe" viewBox="0 0 440 250" width="440" height="250">
+  <g id="s4-waves" fill="none" stroke="#7DF9FF" stroke-width="9" stroke-linecap="round">
+    <path id="s4-w0" d="M70 222 Q220 250 370 222"/>
+    <path id="s4-w1" d="M30 238 Q220 276 410 238" opacity=".6"/>
+  </g>
+  <g id="s4-sneaker">
+    <path d="M48 150 L66 66 Q86 54 114 68 L168 98 Q206 110 248 112 L336 120 Q386 128 394 166 L396 180 L48 180 Z" fill="#fff" stroke="#000" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M40 172 L402 172 Q408 200 386 204 L60 204 Q34 202 40 172 Z" fill="#FF1F3D" stroke="#000" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M120 84 L104 108 M144 96 L128 120 M168 106 L152 130" stroke="#000" stroke-width="7" stroke-linecap="round"/>
+    <path d="M200 142 Q270 128 350 146" fill="none" stroke="#0057FF" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg></div>
+        <div id="s4-hwrap"><svg id="s4-house" viewBox="0 0 140 140" width="130" height="130">
+  <circle cx="70" cy="70" r="64" fill="#FF5A00" stroke="#000" stroke-width="7"/>
+  <path d="M30 70 L70 36 L110 70 L100 70 L100 104 L40 104 L40 70 Z" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="60" y="78" width="20" height="26" fill="#000"/>
+</svg></div>
+      </div>
+
+      <!-- S5 USP: KOMPAK DEPAN TV -->
+      <div id="s5" class="clip scene" data-start="25.0" data-duration="4.0" data-track-index="2">
+        <div id="s5-hl" class="center hl stroke"><span class="c-cyan">SAIZ KOMPAK</span></div>
+        <div id="s5-sub" class="blk"><div class="blk-bg"></div><div class="blk-txt">BOLEH WORKOUT DEPAN TV</div></div>
+        <div id="s5-tvwrap"><svg id="s5-tv" viewBox="0 0 170 150" width="150" height="132">
+  <rect x="8" y="8" width="154" height="96" rx="10" fill="#0b0b12" stroke="#fff" stroke-width="7"/>
+  <rect x="20" y="20" width="130" height="72" rx="4" fill="#7DF9FF"/>
+  <path d="M70 92 L100 92 L104 108 L66 108 Z" fill="#fff"/>
+  <g id="s5-mini"><rect x="40" y="122" width="90" height="16" rx="7" fill="#0057FF" stroke="#fff" stroke-width="4"/></g>
+</svg></div>
+      </div>
+
+      <!-- S6 USP: REMOTE SPEED -->
+      <div id="s6" class="clip scene" data-start="29.0" data-duration="3.5" data-track-index="2">
+        <div id="s6-hl" class="center hl stroke">ADA <span class="c-cyan">REMOTE!</span></div>
+        <div id="s6-sub" class="blk"><div class="blk-bg orange"></div><div class="blk-txt">LARAS SPEED TANPA TUNDUK</div></div>
+        <div id="s6-lcd"><div class="lab">SPEED</div><div id="s6-spd">3,0</div><div class="unit">KM/J</div></div>
+        <div id="s6-pills">
+          <div class="pill pill-cyan" id="s6-pill0"><svg class="ico-check" viewBox="0 0 40 40"><path d="M20 6 L36 32 L4 32 Z" fill="#000"/></svg><span>SPEED +</span></div>
+          <div class="pill pill-cyan" id="s6-pill1"><svg class="ico-check" viewBox="0 0 40 40"><path d="M4 8 L36 8 L20 34 Z" fill="#000"/></svg><span>SPEED −</span></div>
+        </div>
+      </div>
+
+      <!-- S7 USP: SENYAP -->
+      <div id="s7" class="clip scene" data-start="32.5" data-duration="4.0" data-track-index="2">
+        <div id="s7-hl" class="center hl stroke"><span class="c-cyan">TAK BISING!</span></div>
+        <div id="s7-sub" class="blk"><div class="blk-bg"></div><div class="blk-txt">JIRAN BAWAH TAK DENGAR</div></div>
+        <div id="s7-icowrap"><svg id="s7-ico" viewBox="0 0 160 160" width="150" height="150">
+  <circle cx="80" cy="80" r="74" fill="#7DF9FF" stroke="#000" stroke-width="7"/>
+  <path d="M38 64 L58 64 L82 42 L82 118 L58 96 L38 96 Z" fill="#000"/>
+  <g id="s7-waves" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round">
+    <path d="M96 66 Q104 80 96 94"/><path d="M108 56 Q122 80 108 104"/>
+  </g>
+  <path id="s7-slash" d="M34 126 L126 34" stroke="#FF1F3D" stroke-width="12" stroke-linecap="round"/>
+</svg>
+          <div class="zz" id="s7-z0" style="left:150px;top:-10px">Z</div>
+          <div class="zz" id="s7-z1" style="left:186px;top:-52px;font-size:35px">Z</div>
+          <div class="zz" id="s7-z2" style="left:214px;top:-88px;font-size:27px">Z</div>
+        </div>
+      </div>
+
+      <!-- S8 HARGA -->
+      <div id="s8" class="clip scene" data-start="36.5" data-duration="3.5" data-track-index="2">
+        <div id="s8-tagwrap"><svg class="tag-bg" viewBox="0 0 100 100" preserveAspectRatio="none">
+  <path d="M14 2 L98.5 2 L98.5 98 L14 98 L1.5 50 Z" fill="#FFD400" stroke="#000" stroke-width="9" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</svg><div class="tag-hole"></div><div id="s8-tagtxt"><div class="a">HARGA TENGAH</div><div class="b">PROMO!</div></div>
+          <div id="s8-star0" class="star" style="left:-14px;top:-40px"><svg class="star" viewBox="-32 -32 64 64"><path d="M0 -30 Q4 -4 30 0 Q4 4 0 30 Q-4 4 -30 0 Q-4 -4 0 -30 Z" fill="#fff" stroke="#000" stroke-width="3"/></svg></div>
+          <div id="s8-star1" class="star" style="right:-34px;top:-34px"><svg class="star" viewBox="-32 -32 64 64"><path d="M0 -30 Q4 -4 30 0 Q4 4 0 30 Q-4 4 -30 0 Q-4 -4 0 -30 Z" fill="#fff" stroke="#000" stroke-width="3"/></svg></div>
+          <div id="s8-star2" class="star" style="right:-30px;bottom:-34px"><svg class="star" viewBox="-32 -32 64 64"><path d="M0 -30 Q4 -4 30 0 Q4 4 0 30 Q-4 4 -30 0 Q-4 -4 0 -30 Z" fill="#fff" stroke="#000" stroke-width="3"/></svg></div>
+          <div id="s8-star3" class="star" style="left:70px;bottom:-44px"><svg class="star" viewBox="-32 -32 64 64"><path d="M0 -30 Q4 -4 30 0 Q4 4 0 30 Q-4 4 -30 0 Q-4 -4 0 -30 Z" fill="#fff" stroke="#000" stroke-width="3"/></svg></div>
+        </div>
+        <div id="s8-stampwrap"><div id="s8-stamp">RUGI SANGAT TAK GRAB!</div></div>
+      </div>
+
+      <!-- S9 CTA -->
+      <div id="s9" class="clip scene" data-start="40.0" data-duration="4.0" data-track-index="2">
+        <div id="s9-pill"><svg class="bag" viewBox="0 0 60 64"><path d="M8 20 L52 20 L56 60 L4 60 Z" fill="#000"/><path d="M19 24 L19 14 Q19 4 30 4 Q41 4 41 14 L41 24" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round"/><circle cx="19" cy="28" r="3.5" fill="#FFD400"/><circle cx="41" cy="28" r="3.5" fill="#FFD400"/></svg><span>CHECKOUT DI BEG KUNING</span></div>
+        <div id="s9-arrowwrap"><svg id="s9-arrow" viewBox="0 0 120 170" width="120" height="170"><path d="M42 6 L78 6 L78 96 L112 96 L60 164 L8 96 L42 96 Z" fill="#FFD400" stroke="#000" stroke-width="8" stroke-linejoin="round"/></svg></div>
+      </div>
+
+      <div id="flash" class="clip" data-start="0" data-duration="44.0" data-track-index="3"><div id="flash-in"></div></div>
+      <div id="prog" class="clip" data-start="0" data-duration="44.0" data-track-index="4"><div id="prog-fill"></div></div>
+      <audio id="sfx-00" class="clip" src="assets/sfx/impact.wav" data-start="0.02" data-duration="0.9" data-track-index="9" data-volume="0.85"></audio>
+      <audio id="sfx-01" class="clip" src="assets/sfx/whoosh_a.wav" data-start="0.5" data-duration="0.45" data-track-index="10" data-volume="0.7"></audio>
+      <audio id="sfx-02" class="clip" src="assets/sfx/pop_a.wav" data-start="1.0" data-duration="0.12" data-track-index="9" data-volume="0.7"></audio>
+      <audio id="sfx-03" class="clip" src="assets/sfx/pop_b.wav" data-start="1.32" data-duration="0.12" data-track-index="9" data-volume="0.7"></audio>
+      <audio id="sfx-04" class="clip" src="assets/sfx/pop_a.wav" data-start="1.64" data-duration="0.12" data-track-index="9" data-volume="0.7"></audio>
+      <audio id="sfx-05" class="clip" src="assets/sfx/ding.wav" data-start="2.1" data-duration="1.2" data-track-index="9" data-volume="0.45"></audio>
+      <audio id="sfx-06" class="clip" src="assets/sfx/whoosh_b.wav" data-start="3.88" data-duration="0.38" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-14" class="clip" src="assets/sfx/swoosh.wav" data-start="4.3" data-duration="0.3" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-15" class="clip" src="assets/sfx/pop_a.wav" data-start="4.62" data-duration="0.12" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-16" class="clip" src="assets/sfx/tick.wav" data-start="5.22" data-duration="0.05" data-track-index="9" data-volume="0.7"></audio>
+      <audio id="sfx-17" class="clip" src="assets/sfx/tick.wav" data-start="6.17" data-duration="0.05" data-track-index="9" data-volume="0.7"></audio>
+      <audio id="sfx-18" class="clip" src="assets/sfx/tick.wav" data-start="7.12" data-duration="0.05" data-track-index="9" data-volume="0.7"></audio>
+      <audio id="sfx-19" class="clip" src="assets/sfx/tick.wav" data-start="8.07" data-duration="0.05" data-track-index="9" data-volume="0.7"></audio>
+      <audio id="sfx-07" class="clip" src="assets/sfx/whoosh_c.wav" data-start="13.88" data-duration="0.5" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-20" class="clip" src="assets/sfx/swoosh.wav" data-start="14.3" data-duration="0.3" data-track-index="10" data-volume="0.6"></audio>
+      <audio id="sfx-21" class="clip" src="assets/sfx/tick.wav" data-start="14.92" data-duration="0.05" data-track-index="9" data-volume="0.7"></audio>
+      <audio id="sfx-22" class="clip" src="assets/sfx/pop_b.wav" data-start="15.2" data-duration="0.12" data-track-index="9" data-volume="0.5"></audio>
+      <audio id="sfx-23" class="clip" src="assets/sfx/tick.wav" data-start="15.72" data-duration="0.05" data-track-index="9" data-volume="0.7"></audio>
+      <audio id="sfx-24" class="clip" src="assets/sfx/pop_b.wav" data-start="16.0" data-duration="0.12" data-track-index="9" data-volume="0.5"></audio>
+      <audio id="sfx-25" class="clip" src="assets/sfx/tick.wav" data-start="16.52" data-duration="0.05" data-track-index="9" data-volume="0.7"></audio>
+      <audio id="sfx-26" class="clip" src="assets/sfx/pop_b.wav" data-start="16.8" data-duration="0.12" data-track-index="9" data-volume="0.5"></audio>
+      <audio id="sfx-08" class="clip" src="assets/sfx/whoosh_a.wav" data-start="19.88" data-duration="0.45" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-27" class="clip" src="assets/sfx/pop_b.wav" data-start="20.3" data-duration="0.12" data-track-index="10" data-volume="0.7"></audio>
+      <audio id="sfx-28" class="clip" src="assets/sfx/swoosh.wav" data-start="20.65" data-duration="0.3" data-track-index="9" data-volume="0.55"></audio>
+      <audio id="sfx-29" class="clip" src="assets/sfx/impact.wav" data-start="21.22" data-duration="0.9" data-track-index="9" data-volume="0.35"></audio>
+      <audio id="sfx-30" class="clip" src="assets/sfx/pop_a.wav" data-start="21.65" data-duration="0.12" data-track-index="10" data-volume="0.6"></audio>
+      <audio id="sfx-09" class="clip" src="assets/sfx/whoosh_b.wav" data-start="24.88" data-duration="0.38" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-31" class="clip" src="assets/sfx/impact.wav" data-start="25.3" data-duration="0.9" data-track-index="9" data-volume="0.5"></audio>
+      <audio id="sfx-32" class="clip" src="assets/sfx/pop_b.wav" data-start="25.75" data-duration="0.12" data-track-index="10" data-volume="0.65"></audio>
+      <audio id="sfx-33" class="clip" src="assets/sfx/pop_a.wav" data-start="26.05" data-duration="0.12" data-track-index="10" data-volume="0.6"></audio>
+      <audio id="sfx-10" class="clip" src="assets/sfx/whoosh_c.wav" data-start="28.88" data-duration="0.5" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-34" class="clip" src="assets/sfx/pop_b.wav" data-start="29.3" data-duration="0.12" data-track-index="10" data-volume="0.65"></audio>
+      <audio id="sfx-35" class="clip" src="assets/sfx/pop_a.wav" data-start="29.75" data-duration="0.12" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-36" class="clip" src="assets/sfx/tick.wav" data-start="30.2" data-duration="0.05" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-37" class="clip" src="assets/sfx/tick.wav" data-start="30.48" data-duration="0.05" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-38" class="clip" src="assets/sfx/tick.wav" data-start="30.76" data-duration="0.05" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-39" class="clip" src="assets/sfx/tick.wav" data-start="31.04" data-duration="0.05" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-40" class="clip" src="assets/sfx/tick.wav" data-start="31.32" data-duration="0.05" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-41" class="clip" src="assets/sfx/tick.wav" data-start="31.6" data-duration="0.05" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-42" class="clip" src="assets/sfx/ding.wav" data-start="31.9" data-duration="1.2" data-track-index="9" data-volume="0.4"></audio>
+      <audio id="sfx-11" class="clip" src="assets/sfx/whoosh_a.wav" data-start="32.38" data-duration="0.45" data-track-index="10" data-volume="0.6"></audio>
+      <audio id="sfx-43" class="clip" src="assets/sfx/swoosh.wav" data-start="32.8" data-duration="0.3" data-track-index="11" data-volume="0.55"></audio>
+      <audio id="sfx-44" class="clip" src="assets/sfx/pop_b.wav" data-start="33.25" data-duration="0.12" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-45" class="clip" src="assets/sfx/pop_a.wav" data-start="33.6" data-duration="0.12" data-track-index="9" data-volume="0.5"></audio>
+      <audio id="sfx-12" class="clip" src="assets/sfx/whoosh_b.wav" data-start="36.38" data-duration="0.38" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-46" class="clip" src="assets/sfx/chaching.wav" data-start="36.75" data-duration="1.1" data-track-index="10" data-volume="0.6"></audio>
+      <audio id="sfx-47" class="clip" src="assets/sfx/riser.wav" data-start="36.95" data-duration="1.2" data-track-index="9" data-volume="0.5"></audio>
+      <audio id="sfx-48" class="clip" src="assets/sfx/impact.wav" data-start="38.15" data-duration="0.9" data-track-index="10" data-volume="0.8"></audio>
+      <audio id="sfx-13" class="clip" src="assets/sfx/whoosh_c.wav" data-start="39.88" data-duration="0.5" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="sfx-49" class="clip" src="assets/sfx/ding.wav" data-start="40.45" data-duration="1.2" data-track-index="9" data-volume="0.55"></audio>
+      <audio id="sfx-50" class="clip" src="assets/sfx/pop_a.wav" data-start="40.9" data-duration="0.12" data-track-index="10" data-volume="0.5"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const S = { s1: 0.0, s2: 4.0, s3: 14.0, s4: 20.0, s5: 25.0, s6: 29.0, s7: 32.5, s8: 36.5, s9: 40.0 };
+      const D = { s1: 4.0, s2: 10.0, s3: 6.0, s4: 5.0, s5: 4.0, s6: 3.5, s7: 4.0, s8: 3.5, s9: 4.0 };
+      const POP = "back.out(2.2)";
+
+      // ---- every clip: quick punch-in 1.18 -> 1.04 (0.35s) then slow push; white flash on cuts
+      Object.keys(S).forEach((sid, i) => {
+        const w = "#vw-" + sid;
+        tl.fromTo(w, { scale: 1.18 }, { scale: 1.04, duration: 0.35, ease: "power2.out" }, S[sid]);
+        tl.fromTo(w, { scale: 1.04 }, { scale: 1.09, duration: D[sid] - 0.35, ease: "none", immediateRender: false }, S[sid] + 0.35);
+        if (i > 0) tl.fromTo("#flash-in", { opacity: 0.75 }, { opacity: 0, duration: 0.2, ease: "power1.out", immediateRender: false }, S[sid]);
+      });
+      tl.fromTo("#prog-fill", { scaleX: 0 }, { scaleX: 1, duration: 44.0, ease: "none" }, 0);
+
+      // ---- S1 hook (headline already on frame 0)
+      ["#s1-l1", "#s1-l2", "#s1-l3"].forEach((sel, i) => {
+        tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: 1.1, duration: 0.06 }, { scale: 1, duration: 0.2, ease: "power2.out" }], transformOrigin: "50% 50%" }, 0.03 + i * 0.03);
+      });
+      tl.fromTo("#vw-s1", { x: 0, y: 0 }, { keyframes: [{ x: -16, y: 10, duration: 0.04 }, { x: 14, y: -12, duration: 0.04 }, { x: -10, y: 8, duration: 0.04 }, { x: 8, y: -4, duration: 0.04 }, { x: -4, y: 2, duration: 0.04 }, { x: 0, y: 0, duration: 0.05 }] }, 0.04);
+      tl.fromTo("#s1-hl", { x: 0, y: 0 }, { keyframes: [{ x: 12, y: -8, duration: 0.04 }, { x: -10, y: 8, duration: 0.04 }, { x: 6, y: -4, duration: 0.04 }, { x: 0, y: 0, duration: 0.05 }] }, 0.04);
+      tl.fromTo(".vs", { scale: 1 }, { keyframes: [{ scale: 1.25, duration: 0.15 }, { scale: 1, duration: 0.2 }], immediateRender: false }, 2.1);
+      tl.fromTo("#s1-sub", { opacity: 0, x: -700 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.5);
+      [0, 1, 2].forEach(i => {
+        tl.fromTo("#s1-i" + i, { opacity: 0, scale: 0.2, y: 60 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: POP }, 1.0 + i * 0.32);
+        tl.fromTo("#s1-i" + i + " .pico", { y: 0 }, { keyframes: [{ y: -10, duration: 0.2 - i * 0.04 }, { y: 0, duration: 0.2 - i * 0.04 }, { y: -10, duration: 0.2 - i * 0.04 }, { y: 0, duration: 0.2 - i * 0.04 }, { y: -10, duration: 0.2 - i * 0.04 }, { y: 0, duration: 0.2 - i * 0.04 }], immediateRender: false }, 2.2);
+      });
+
+      // ---- S2 perbezaan (table)
+      const s2 = S.s2;
+      tl.fromTo("#s2-badge", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.35, ease: POP }, s2 + 0.15);
+      tl.fromTo("#s2-blk", { opacity: 0, x: -400 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, s2 + 0.25);
+      tl.fromTo("#s2-panel", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, s2 + 0.35);
+      [0, 1, 2].forEach(i => {
+        tl.fromTo("#s2-h" + i, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: POP }, s2 + 0.6 + i * 0.12);
+      });
+      for (let i = 0; i < 4; i++) {
+        const t0 = s2 + 1.2 + i * 0.95;
+        tl.fromTo("#s2-row" + i, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, t0);
+        tl.fromTo("#s2-row" + i + " .bc", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: POP, stagger: 0.1 }, t0 + 0.12);
+      }
+      tl.fromTo("#s2-row2 .mtr i.on", { scaleX: 0 }, { scaleX: 1, duration: 0.2, stagger: 0.07, transformOrigin: "0% 50%" }, s2 + 1.2 + 2 * 0.95 + 0.3);
+      tl.fromTo("#s2-note", { opacity: 0 }, { opacity: 1, duration: 0.4 }, s2 + 1.2);
+
+      // ---- S3 kasut
+      const s3 = S.s3;
+      tl.fromTo("#s3-badge", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.35, ease: POP }, s3 + 0.15);
+      tl.fromTo("#s3-blk", { opacity: 0, x: -400 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, s3 + 0.25);
+      tl.fromTo("#s3-panel", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, s3 + 0.35);
+      for (let i = 0; i < 3; i++) {
+        const t0 = s3 + 0.9 + i * 0.8;
+        tl.fromTo("#s3-card" + i, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, t0);
+        tl.fromTo("#s3-shoe" + i, { x: -60, rotation: -10 }, { x: 0, rotation: 0, duration: 0.4, ease: "back.out(1.8)" }, t0 + 0.05);
+      }
+      tl.fromTo("#s3-note", { opacity: 0 }, { opacity: 1, duration: 0.4 }, s3 + 1.0);
+
+      // ---- S4 tips
+      const s4 = S.s4;
+      tl.fromTo("#s4-badge", { scale: 0, rotation: 12 }, { scale: 1, rotation: -3, duration: 0.4, ease: POP }, s4 + 0.2);
+      tl.fromTo("#s4-txt", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, s4 + 0.55);
+      tl.fromTo("#s4-gwrap", { opacity: 0 }, { opacity: 1, duration: 0.2 }, s4 + 0.9);
+      tl.fromTo("#s4-sneaker", { y: -90, rotation: -8 }, { y: 0, rotation: 0, duration: 0.32, ease: "power3.in", svgOrigin: "220 180" }, s4 + 0.9);
+      tl.fromTo("#s4-waves", { opacity: 0, scale: 0.6 }, { keyframes: [{ opacity: 1, scale: 1.05, duration: 0.25 }, { opacity: 0.25, scale: 1.2, duration: 0.6 }, { opacity: 1, scale: 1.0, duration: 0.25 }, { opacity: 0.25, scale: 1.2, duration: 0.6 }, { opacity: 1, scale: 1.0, duration: 0.25 }], svgOrigin: "220 230" }, s4 + 1.22);
+      tl.fromTo("#s4-hwrap", { opacity: 0, scale: 0, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: POP }, s4 + 1.62);
+
+      // ---- S5 kompak depan TV
+      const s5 = S.s5;
+      tl.fromTo("#s5-hl", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "power3.out" }, s5 + 0.28);
+      tl.fromTo("#s5-sub", { opacity: 0, x: -500 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, s5 + 0.7);
+      tl.fromTo("#s5-tvwrap", { opacity: 0, scale: 0, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: POP }, s5 + 1.0);
+      tl.fromTo("#s5-mini", { x: 0 }, { keyframes: [{ x: -6, duration: 0.25 }, { x: 6, duration: 0.5 }, { x: 0, duration: 0.25 }, { x: -6, duration: 0.25 }, { x: 6, duration: 0.5 }, { x: 0, duration: 0.25 }], immediateRender: false }, s5 + 1.4);
+
+      // ---- S6 remote speed
+      const s6 = S.s6;
+      tl.fromTo("#s6-hl", { scale: 1.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power3.out" }, s6 + 0.25);
+      tl.fromTo("#s6-sub", { opacity: 0, x: 500 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, s6 + 0.7);
+      tl.fromTo("#s6-lcd", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: POP }, s6 + 0.95);
+      const sp = { v: 3.0 };
+      const spEl = document.getElementById("s6-spd");
+      tl.fromTo(sp, { v: 3.0 }, { v: 6.0, duration: 1.68, ease: "steps(6)",
+        onUpdate: () => { spEl.textContent = sp.v.toFixed(1).replace(".", ","); } }, s6 + 1.2);
+      tl.fromTo("#s6-spd", { scale: 1 }, { keyframes: [{ scale: 1.15, duration: 0.1 }, { scale: 1, duration: 0.25, ease: "power2.out" }], immediateRender: false }, s6 + 2.9);
+      tl.fromTo("#s6-pill0", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: POP }, s6 + 1.2);
+      tl.fromTo("#s6-pill1", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: POP }, s6 + 1.5);
+
+      // ---- S7 senyap
+      const s7 = S.s7;
+      tl.fromTo("#s7-hl", { scale: 1.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power3.out" }, s7 + 0.3);
+      tl.fromTo("#s7-sub", { opacity: 0, x: -500 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, s7 + 0.7);
+      tl.fromTo("#s7-icowrap", { opacity: 0, scale: 0, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: POP }, s7 + 1.0);
+      tl.fromTo("#s7-waves", { opacity: 1 }, { opacity: 0.15, duration: 0.6, ease: "power1.in" }, s7 + 1.4);
+      tl.fromTo("#s7-slash", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.25, ease: POP, svgOrigin: "80 80" }, s7 + 1.1);
+      [0, 1, 2].forEach(i => {
+        tl.fromTo("#s7-z" + i, { opacity: 0, y: 20 }, { keyframes: [{ opacity: 1, y: 0, duration: 0.35 }, { y: -14, duration: 0.6, ease: "sine.inOut" }, { y: 0, duration: 0.6, ease: "sine.inOut" }, { y: -14, duration: 0.6, ease: "sine.inOut" }] }, s7 + 1.4 + i * 0.2);
+      });
+
+      // ---- S8 harga
+      const s8 = S.s8;
+      tl.fromTo("#s8-tagwrap", { opacity: 0, scale: 0.4, rotation: -14 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.45, ease: POP }, s8 + 0.2);
+      [0, 1, 2, 3].forEach(i => {
+        tl.fromTo("#s8-star" + i, { scale: 0, rotation: 0 }, { keyframes: [{ scale: 1.2, rotation: 45, duration: 0.3 }, { scale: 0.7, rotation: 90, duration: 0.35 }, { scale: 1.1, rotation: 135, duration: 0.35 }, { scale: 0.8, rotation: 180, duration: 0.35 }, { scale: 1, rotation: 225, duration: 0.35 }] }, s8 + 0.45 + i * 0.12);
+      });
+      tl.fromTo("#s8-stampwrap", { opacity: 0, scale: 2.6, rotation: 0 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.18, ease: "power4.in" }, s8 + 1.5);
+      tl.fromTo("#vw-s8", { x: 0, y: 0 }, { keyframes: [{ x: -12, y: 8, duration: 0.04 }, { x: 10, y: -8, duration: 0.04 }, { x: -6, y: 4, duration: 0.04 }, { x: 0, y: 0, duration: 0.05 }] }, s8 + 1.68);
+
+      // ---- S9 CTA
+      const s9 = S.s9;
+      tl.fromTo("#s9-pill", { opacity: 0, x: -600 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.4)" }, s9 + 0.3);
+      tl.to("#s9-pill", { keyframes: [{ scale: 1.05, duration: 0.3 }, { scale: 1, duration: 0.3 }, { scale: 1.05, duration: 0.3 }, { scale: 1, duration: 0.3 }], transformOrigin: "0% 50%" }, s9 + 1.5);
+      tl.fromTo("#s9-arrowwrap", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, s9 + 0.8);
+      tl.to("#s9-arrowwrap", { keyframes: [{ y: 26, duration: 0.3, ease: "sine.inOut" }, { y: 0, duration: 0.3, ease: "sine.inOut" }, { y: 26, duration: 0.3, ease: "sine.inOut" }, { y: 0, duration: 0.3, ease: "sine.inOut" }, { y: 26, duration: 0.3, ease: "sine.inOut" }, { y: 0, duration: 0.3, ease: "sine.inOut" }, { y: 26, duration: 0.3, ease: "sine.inOut" }, { y: 0, duration: 0.3, ease: "sine.inOut" }] }, s9 + 1.1);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
